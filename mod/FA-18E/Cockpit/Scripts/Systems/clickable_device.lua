@@ -68,7 +68,10 @@ function update()
 		return
 	end
 	panel:set_argument_value(200, 1)
-	print_message_to_user("FA-18E set cockpit arg 200 to 1", 20)
+	panel:set_argument_value(38, 1)
+	local battery = panel:get_argument_value(200)
+	local canopy = panel:get_argument_value(38)
+	print_message_to_user(string.format("FA-18E set cockpit arg 200 to 1 read %.3f canopy %.3f", battery, canopy), 20)
 end
 
 need_to_be_closed = false
