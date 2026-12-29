@@ -34,6 +34,8 @@ def main() -> int:
     errors: list[str] = []
     if not SHAPE.is_file() or SHAPE.stat().st_size < 8000:
         errors.append("Cockpit_FA-18E.edm is missing or still the placeholder size")
+    elif b"SW_Battery" not in SHAPE.read_bytes():
+        errors.append("Cockpit_FA-18E.edm does not keep the battery switch mesh on its hinge")
     clickable = CLICKABLE.read_text(encoding="utf-8")
     mainpanel = MAINPANEL.read_text(encoding="utf-8")
     if "clickabledata.lua" not in mainpanel:

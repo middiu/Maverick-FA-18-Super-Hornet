@@ -184,8 +184,26 @@ def main() -> None:
     blend_path = ROOT / "assets_src" / "cockpit" / "Cockpit_FA-18E.blend"
     blend_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
-    export_external.export_edm(SHAPE_PATH)
+    export_cockpit_edm(SHAPE_PATH)
     print("Exported Phase 03 cockpit EDM.")
+
+
+def export_cockpit_edm(path: Path) -> None:
+    # Background export leaves the EDM optimizer on. The optimized cockpit keeps
+    # the switch animations, and Model Viewer still left the battery switch still.
+    # Export with that optimizer off so each switch mesh stays under its hinge.
+    from io_scene_edm.pyedm_platform_selector import pyedm
+
+    original = pyedm.enable_model_optimization
+
+    def disable_optimization(name, enabled):
+        return original(name, False)
+
+    pyedm.enable_model_optimization = disable_optimization
+    try:
+        export_external.export_edm(path)
+    finally:
+        pyedm.enable_model_optimization = original
 
 
 if __name__ == "__main__":
