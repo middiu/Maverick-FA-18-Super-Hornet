@@ -19,16 +19,16 @@ local switches = {
 }
 
 local arguments = {
-	[Keys.Battery] = 450,
-	[Keys.APU] = 451,
-	[Keys.CrankLeft] = 452,
-	[Keys.CrankRight] = 453,
-	[Keys.Gear] = 454,
-	[Keys.Flaps] = 455,
-	[Keys.Hook] = 456,
-	[Keys.LaunchBar] = 457,
-	[Keys.Canopy] = 458,
-	[Keys.Lights] = 459,
+	[Keys.Battery] = 101,
+	[Keys.APU] = 102,
+	[Keys.CrankLeft] = 103,
+	[Keys.CrankRight] = 104,
+	[Keys.Gear] = 105,
+	[Keys.Flaps] = 106,
+	[Keys.Hook] = 107,
+	[Keys.LaunchBar] = 108,
+	[Keys.Canopy] = 109,
+	[Keys.Lights] = 110,
 }
 
 function post_initialize()

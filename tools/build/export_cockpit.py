@@ -135,16 +135,16 @@ def build() -> dict:
     )
 
     switches = [
-        ("SW_Battery", (0.22, -0.40, -0.19), 450, "battery"),
-        ("SW_APU", (0.30, -0.40, -0.19), 451, "apu"),
-        ("SW_CrankL", (0.38, -0.40, -0.19), 452, "crank_l"),
-        ("SW_CrankR", (0.46, -0.40, -0.19), 453, "crank_r"),
-        ("SW_Gear", (0.50, -0.34, -0.16), 454, "gear_handle"),
-        ("SW_Flaps", (0.18, -0.40, -0.20), 455, "flap_switch"),
-        ("SW_Hook", (0.54, 0.36, -0.18), 456, "hook_handle"),
-        ("SW_Launch", (0.46, 0.36, -0.18), 457, "launch_handle"),
-        ("SW_Canopy", (0.10, 0.40, -0.14), 458, "canopy_handle"),
-        ("SW_Lights", (0.26, 0.40, -0.20), 459, "light_switch"),
+        ("SW_Battery", (0.22, -0.40, -0.19), 101, "battery"),
+        ("SW_APU", (0.30, -0.40, -0.19), 102, "apu"),
+        ("SW_CrankL", (0.38, -0.40, -0.19), 103, "crank_l"),
+        ("SW_CrankR", (0.46, -0.40, -0.19), 104, "crank_r"),
+        ("SW_Gear", (0.50, -0.34, -0.16), 105, "gear_handle"),
+        ("SW_Flaps", (0.18, -0.40, -0.20), 106, "flap_switch"),
+        ("SW_Hook", (0.54, 0.36, -0.18), 107, "hook_handle"),
+        ("SW_Launch", (0.46, 0.36, -0.18), 108, "launch_handle"),
+        ("SW_Canopy", (0.10, 0.40, -0.14), 109, "canopy_handle"),
+        ("SW_Lights", (0.26, 0.40, -0.20), 110, "light_switch"),
     ]
     for name, center, argument, label in switches:
         switch = add_box(name, center, (0.03, 0.03, 0.04), dark, lod)

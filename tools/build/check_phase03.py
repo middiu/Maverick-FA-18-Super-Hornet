@@ -45,8 +45,8 @@ def main() -> int:
         errors.append("clickabledata.lua does not load clickable_common.lua")
     if "BOX_SIDE_Z_bottom" not in clickable or "side =" not in clickable:
         errors.append("clickabledata.lua does not name the clickable box sides")
-    if ", 450," not in clickable or ", 200," in clickable:
-        errors.append("clickabledata.lua does not keep the battery switch on argument 450")
+    if ", 101," not in clickable or ", 450," in clickable or ", 200," in clickable:
+        errors.append("clickabledata.lua does not keep the battery switch on argument 101")
     device = DEVICE.read_text(encoding="utf-8")
     if "set_argument_value" in device:
         errors.append("clickable_device.lua still writes the cockpit argument from Lua")
