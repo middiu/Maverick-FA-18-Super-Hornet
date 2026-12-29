@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Phase 02: replaced the placeholder external mesh with an original F/A-18E silhouette, LODs, control-surface animation, and 11 pylon connectors.
+- Spawn fix: `make_flyable` now passes `nil` so DCS uses the temporary SFM, the placeholder livery reads textures from `Textures/`, each station has a clean `Launchers` entry, and collision shells use Damage.lua cell names.
+- Cockpit view: the canopy uses alpha blending, the placeholder cockpit has a livery, and a new mission starts with full internal fuel.
+- Cockpit view: the fuselage crown is opened under the canopy, and the placeholder cockpit origin is the eye point. On 29 Dec 2026, F1 showed sky through the canopy.
+- Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.
 - Added the implementation plan, research notes, and phase documents for a standalone F/A-18E DCS module.

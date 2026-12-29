@@ -1,6 +1,7 @@
--- Cockpit eye point and external views for the Phase 01 placeholder.
+-- Cockpit eye point and external views.
 -- CockpitLocalPoint is in the external-model frame: +X nose, +Y up, +Z right.
--- The placeholder origin is the geometric centre of the 18.31 m fuselage.
+-- The cockpit model origin is the eye. DCS places that origin at CockpitLocalPoint.
+-- EyePoint is the offset from that origin. The fuselage sill under the canopy is about 0.72 m.
 
 ViewSettings = {
 	Cockpit = {
@@ -9,7 +10,7 @@ ViewSettings = {
 			CameraViewAngleLimits = {20.0, 140.0},
 			CameraAngleRestriction = {false, 90.0, 0.5},
 			CameraAngleLimits = {200.0, -90.0, 90.0},
-			EyePoint = {0.05, 0.0, 0.0},
+			EyePoint = {0.0, 0.0, 0.0},
 			ShoulderSize = 0.25,
 			Allow360rotation = false,
 			limits_6DOF = {

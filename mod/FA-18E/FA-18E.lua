@@ -74,6 +74,17 @@ FA_18E = {
 		21, -- speed brake
 		25, -- hook
 		38, -- canopy
+		8, -- wing fold
+		13, -- right leading-edge flap
+		14, -- left leading-edge flap
+		28, -- right afterburner
+		29, -- left afterburner
+		39, -- refueling probe
+		85, -- launch bar
+		89, -- right nozzle
+		90, -- left nozzle
+		120, -- right LEX spoiler
+		123, -- left LEX spoiler
 	},
 
 	mapclasskey = "P0091000024",
@@ -85,6 +96,9 @@ FA_18E = {
 	M_nominal = M_EMPTY + M_FUEL * 0.5,
 	M_max = M_MAX,
 	M_fuel_max = M_FUEL,
+	-- Temporary equal split of the public 6,668 kg internal fuel. Tank geometry is not a public breakdown.
+	M_fuel_per_tank = {M_FUEL / 2, M_FUEL / 2},
+	defFuelRatio = 1.0, -- mission editor default: full internal fuel
 	H_max = 15240, -- m, 50,000 ft planning ceiling
 	average_fuel_consumption = 0.35, -- temporary AI estimate, kg/s class; not a measured TSFC
 	CAS_min = 60,
@@ -107,9 +121,9 @@ FA_18E = {
 	tand_gear_max = 0.577,
 	wheel_steering_angle_max = math.rad(30),
 
-	-- Gear stations are UNVERIFIED placeholders for the Phase 01 blockout.
-	main_gear_pos = {-0.85, -2.15, 1.70},
-	nose_gear_pos = {5.40, -2.05, 0.0},
+	-- Gear stations match the Phase 02 model axles. Still unverified against a flight test.
+	main_gear_pos = {-0.85, -1.82, 1.70},
+	nose_gear_pos = {5.40, -1.92, 0.0},
 	nose_gear_amortizer_direct_stroke = 0.0,
 	nose_gear_amortizer_reversal_stroke = -0.25,
 	nose_gear_amortizer_normal_weight_stroke = -0.10,
@@ -132,11 +146,11 @@ FA_18E = {
 	RCS = 5.0, -- temporary, not a measured RCS
 	IR_emission_coeff = 0.8,
 	IR_emission_coeff_ab = 1.6,
-	wing_tip_pos = {-0.4, 0.1, WING_SPAN / 2},
+	wing_tip_pos = {-1.55, 0.12, WING_SPAN / 2},
 	engines_count = 2,
 	engines_nozzles = {
 		[1] = {
-			pos = {-8.4, 0.15, -0.55},
+			pos = {-8.95, 0.10, -0.52},
 			elevation = 0,
 			diameter = 0.85,
 			exhaust_length_ab = 4.5,
@@ -145,7 +159,7 @@ FA_18E = {
 			engine_number = 1,
 		},
 		[2] = {
-			pos = {-8.4, 0.15, 0.55},
+			pos = {-8.95, 0.10, 0.52},
 			elevation = 0,
 			diameter = 0.85,
 			exhaust_length_ab = 4.5,
@@ -207,6 +221,16 @@ FA_18E = {
 	},
 
 	Pylons = FA_18E_Pylons,
+
+	-- Cell indices follow Scripts\Aircrafts\_Common\Damage.lua.
+	-- Collision shell names in the EDM must match these cells.
+	Damage = {
+		[35] = {critical_damage = 8}, -- WING_L_IN
+		[36] = {critical_damage = 8}, -- WING_R_IN
+		[56] = {critical_damage = 6}, -- TAIL_LEFT_SIDE
+		[57] = {critical_damage = 6}, -- TAIL_RIGHT_SIDE
+		[82] = {critical_damage = 10}, -- FUSELAGE_BOTTOM
+	},
 
 	Tasks = {
 		aircraft_task(CAP),
