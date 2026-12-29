@@ -93,6 +93,8 @@ Verify the license on the day of download. Do not import until `docs/ASSET-REGIS
 
 No public model found so far is DCS-ready. Expect retopology, real-world scale, separate control surfaces, LODs, collision shells, damage states, and a cockpit.
 
+Phase 02 recheck, 29 Dec 2026: both CC-BY Sketchfab pages still allowed download, but the download API required a login. The shipped external model is original.
+
 ## Controllers
 
 | Topic | Source |

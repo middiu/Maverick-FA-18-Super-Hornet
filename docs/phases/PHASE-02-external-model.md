@@ -33,13 +33,15 @@ Replace the placeholder with a Super Hornet external model that looks correct at
 
 ## Acceptance checklist
 
-- [ ] Model Viewer shows a Super Hornet silhouette, not a legacy Hornet
-- [ ] Dimensions match the specification within 2 percent
-- [ ] Gear, flaps, canopy, hook, and nozzles animate
-- [ ] 11 pylon connectors exist
-- [ ] LOD triangle counts are recorded
-- [ ] Asset register lists every imported source
-- [ ] Aircraft still loads in DCS
+- [ ] Model Viewer shows a Super Hornet silhouette, not a legacy Hornet. Blender renders show the original silhouette. Model Viewer has not been run yet.
+- [x] Dimensions match the specification within 2 percent. Export measure: 18.299 m length, 13.62 m span, 4.81 m height.
+- [x] Gear, flaps, canopy, hook, and nozzles animate. Arguments are listed in `docs/ARGUMENT-MAP.md`.
+- [x] 11 pylon connectors exist
+- [x] LOD triangle counts are recorded. LOD0 1496, LOD1 956, LOD2 452.
+- [x] Asset register lists every imported source. No third-party mesh was imported.
+- [ ] Aircraft still loads in DCS. Pending the DCS machine load test.
+
+The mesh is an original blockout with Super Hornet proportions: caret intakes, LEX, swept wings, folding outer panels, canted twin tails, and 11 stations. It is not a finished production model.
 
 ## Visual identity note
 

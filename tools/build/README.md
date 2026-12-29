@@ -24,7 +24,14 @@ python tools/build/make_placeholder_textures.py
 python tools/build/check_phase01.py
 ```
 
-Regenerate the placeholder EDM files with Blender 4.5 LTS and the official exporter zip:
+Regenerate the Phase 02 external model with Blender 4.5 LTS and the official exporter zip:
+
+```powershell
+blender --background --python tools/build/export_external.py -- path\to\io_scene_edm-271648.zip
+python tools/build/check_phase02.py
+```
+
+The Phase 01 placeholder exporter remains available for comparison:
 
 ```powershell
 blender --background --python tools/build/export_placeholder.py -- path\to\io_scene_edm-271648.zip
