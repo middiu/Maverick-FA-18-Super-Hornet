@@ -38,6 +38,7 @@ function post_initialize()
 	dev:listen_command(Keys.LDDI1)
 	dev:listen_command(Keys.RDDI1)
 	dev:listen_command(Keys.MPCD1)
+	print_message_to_user("FA-18E device ready", 20)
 end
 
 function SetCommand(command, value)
@@ -67,7 +68,7 @@ function update()
 		return
 	end
 	panel:set_argument_value(200, 1)
-	print_message_to_user("FA-18E set cockpit arg 200 to 1")
+	print_message_to_user("FA-18E set cockpit arg 200 to 1", 20)
 end
 
 need_to_be_closed = false
