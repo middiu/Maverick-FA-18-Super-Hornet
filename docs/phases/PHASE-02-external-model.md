@@ -39,7 +39,7 @@ Replace the placeholder with a Super Hornet external model that looks correct at
 - [x] 11 pylon connectors exist
 - [x] LOD triangle counts are recorded. LOD0 1496, LOD1 956, LOD2 452.
 - [x] Asset register lists every imported source. No third-party mesh was imported.
-- [x] Aircraft still loads in DCS. On 29 Dec 2026 the Phase 02 shape spawned at Kutaisi. The earlier texture, loadout, collision, damage-model, and FM errors were gone. Cockpit view and the 0% fuel readout are still open.
+- [x] Aircraft still loads in DCS. On 29 Dec 2026 the Phase 02 shape spawned at Kutaisi. The earlier texture, loadout, collision, damage-model, and FM errors were gone. A later retest of `da5e423` showed mission fuel at 14,700 lb, and F1 showed sky through the canopy.
 
 The mesh is an original blockout with Super Hornet proportions: caret intakes, LEX, swept wings, folding outer panels, canted twin tails, and 11 stations. It is not a finished production model.
 

@@ -31,7 +31,7 @@ Make DCS load a new aircraft named F/A-18E from Saved Games and allow the player
 
 - [x] `Saved Games\DCS\Mods\aircraft\FA-18E\entry.lua` loads without Lua errors. On 29 Dec 2026, DCS 2.9.34.31370 loaded the Saved Games module and the main menu showed F/A-18E 0.1.0. `dcs.log` had no Lua errors. DCS also logged `ZipDriver: Failed to open zip archive` for `liveries\FA-18E\.gitkeep`. That placeholder file is removed in the Phase 02 branch.
 - [x] Mission editor lists F/A-18E. On 29 Dec 2026, searching `18E` showed F/A-18E and one aircraft was placed at Kutaisi as USA Player.
-- [ ] Player can enter the aircraft. On 29 Dec 2026 the Phase 02 retest spawned the jet on the Kutaisi runway. F1 left the external view and filled the screen with close grey mesh. No outside world was visible. The canopy material was opaque.
+- [x] Player can enter the aircraft. On 29 Dec 2026, commit `da5e423` spawned at Kutaisi. F1 showed sky and sun through the canopy, the canopy rails, and the nose. The screen was no longer filled with close mesh. The default F1 frame did not show the runway.
 - [x] Hot start allows taxi or at least throttle response. On the same retest, PageUp raised speed from 0 to 13 and the jet moved forward. Pitch input lifted the nose. A later retest showed mission-editor internal fuel at 100% and 14,700 lb.
 - [x] No files were written into the DCS program folder. `tools/install/Install-FA18E.ps1` copies only into a Saved Games profile path and refuses an Eagle Dynamics program-folder destination.
 - [x] Changelog notes the temporary SFM
@@ -43,7 +43,7 @@ Offline checks run on 29 Dec 2026:
 - Placeholder `FA-18E.edm`, `FA-18E-crush.edm`, and `Cockpit_FA-18E.edm` exported with Blender 4.5.18 and `io_scene_edm-271648.zip`
 - Installer copied the module into a temporary Saved Games-style folder
 
-Leave the phase issue open until the in-sim load and flight checks pass.
+The in-sim load, spawn, cockpit entry, and throttle checks passed on 29 Dec 2026. The phase issue stays open until it can be closed from a token that can edit issues.
 
 ## Notes for the next phase
 
