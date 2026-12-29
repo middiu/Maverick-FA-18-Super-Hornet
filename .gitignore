@@ -1,0 +1,9 @@
+build/
+out/
+.vs/
+*.user
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+local-dcs-path.txt
