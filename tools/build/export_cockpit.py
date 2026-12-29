@@ -5,6 +5,7 @@ Run with Blender 4.5 LTS:
 
 The cockpit origin is the pilot eye. Views.lua places that origin with CockpitLocalPoint.
 Blender frame: +X nose, +Z up, +Y right.
+The EDM exporter maps Blender +Y onto the pilot's left, so authored Y is flipped on export.
 No official Hornet cockpit mesh or texture is imported.
 """
 
@@ -39,22 +40,29 @@ CLICKSPOTS = [
     ("PNT_LAUNCH", (0.46, 0.36, -0.18), SWITCH_BOX),
     ("PNT_CANOPY", (0.10, 0.40, -0.14), SWITCH_BOX),
     ("PNT_LIGHTS", (0.26, 0.40, -0.20), SWITCH_BOX),
-    ("PNT_UFC_1", (0.545, -0.06, -0.10), BUTTON_BOX),
-    ("PNT_UFC_2", (0.545, -0.02, -0.10), BUTTON_BOX),
-    ("PNT_UFC_3", (0.545, 0.02, -0.10), BUTTON_BOX),
-    ("PNT_UFC_4", (0.545, 0.06, -0.10), BUTTON_BOX),
-    ("PNT_LDDI_1", (0.545, -0.24, -0.16), BUTTON_BOX),
-    ("PNT_RDDI_1", (0.545, 0.24, -0.16), BUTTON_BOX),
-    ("PNT_MPCD_1", (0.545, -0.08, -0.30), BUTTON_BOX),
+    ("PNT_UFC_1", (0.545, -0.06, -0.12), BUTTON_BOX),
+    ("PNT_UFC_2", (0.545, -0.02, -0.12), BUTTON_BOX),
+    ("PNT_UFC_3", (0.545, 0.02, -0.12), BUTTON_BOX),
+    ("PNT_UFC_4", (0.545, 0.06, -0.12), BUTTON_BOX),
+    ("PNT_LDDI_1", (0.545, -0.20, -0.24), BUTTON_BOX),
+    ("PNT_RDDI_1", (0.545, 0.20, -0.24), BUTTON_BOX),
+    ("PNT_MPCD_1", (0.545, 0.0, -0.34), BUTTON_BOX),
 ]
 
 
+def export_point(point: tuple[float, float, float]) -> tuple[float, float, float]:
+    # Keep the authored +Y-right layout. The exporter's Y flip would otherwise mirror the cockpit.
+    return (point[0], -point[1], point[2])
+
+
 def add_box(name, center, size, material, collection):
-    return export_external.box_mesh(name, center, size, material, collection)
+    return export_external.box_mesh(name, export_point(center), size, material, collection)
 
 
-def animate_switch(obj, argument: int, label: str) -> None:
-    export_external.set_origin(obj, tuple(obj.location))
+def animate_switch(obj, argument: int, label: str, center: tuple[float, float, float]) -> None:
+    # Mesh vertices are authored in world space, and the object location stays at the origin.
+    # The pivot has to move onto the switch, or the click animation turns around the eye.
+    export_external.set_origin(obj, export_point(center))
     export_external.animate_rotation(
         obj,
         argument,
@@ -67,7 +75,7 @@ def add_click_connector(name: str, location: tuple[float, float, float], size: t
     empty = bpy.data.objects.new(name, None)
     empty.empty_display_type = "CUBE"
     empty.empty_display_size = 1.0
-    empty.location = location
+    empty.location = export_point(location)
     empty.scale = size
     collection.objects.link(empty)
     empty.EDMProps.SPECIAL_TYPE = "CONNECTOR"
@@ -113,7 +121,7 @@ def build() -> dict:
     add_box("Headrest", (-0.46, 0.0, 0.18), (0.08, 0.22, 0.10), seat_mat, lod)
 
     canopy = add_box("CockpitCanopyRail", (0.10, 0.0, 0.28), (1.20, 0.70, 0.02), glass, lod)
-    canopy_hinge = export_external.add_empty("CockpitCanopyHinge", (-0.45, 0.0, 0.22), lod)
+    canopy_hinge = export_external.add_empty("CockpitCanopyHinge", export_point((-0.45, 0.0, 0.22)), lod)
     export_external.parent_keep(canopy, canopy_hinge)
     export_external.animate_rotation(
         canopy_hinge,
@@ -136,7 +144,7 @@ def build() -> dict:
     ]
     for name, center, argument, label in switches:
         switch = add_box(name, center, (0.03, 0.03, 0.04), dark, lod)
-        animate_switch(switch, argument, label)
+        animate_switch(switch, argument, label, center)
 
     for name, location, size in CLICKSPOTS:
         add_click_connector(name, location, size, lod)

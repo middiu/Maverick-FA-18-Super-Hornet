@@ -24,6 +24,8 @@ local function clickable(name, device, command, argument, hint)
 		arg_lim = { { 0.0, 1.0 }, { 0.0, 1.0 } },
 		updatable = true,
 		use_OBB = true,
+		animated = { true, true },
+		animation_speed = { 16, 16 },
 	}
 end
 

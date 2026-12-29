@@ -29,7 +29,7 @@ Provide a 3D F/A-18E cockpit with a correct Block II panel layout, clickspots, a
 
 - [x] Pilot view sits in the seat and can see the HUD and all three head-down displays. On 29 Dec 2026, commit `3504c87` spawned at Kutaisi. F1 showed the F/A-18E blockout, the HUD, the UFCD, both DDIs, the larger center MPCD, and sky. The Su-25T cockpit was not loaded.
 - [x] Center display is visibly larger than the side DDIs. Export sizes: DDI 0.13 x 0.13 m, MPCD 0.22 x 0.16 m.
-- [ ] Clickspots respond in the cockpit. The connectors and `clickabledata.lua` cover battery, APU, both cranks, gear, flaps, hook, launch bar, canopy, lights, UFCD keys, and one button on each head-down display. The `3504c87` retest found the names, and hover showed no tooltip and moved no switch. Those connectors exported at unit scale, which DCS treats as a point.
+- [ ] Clickspots respond in the cockpit. The connectors and `clickabledata.lua` cover battery, APU, both cranks, gear, flaps, hook, launch bar, canopy, lights, UFCD keys, and one button on each head-down display. The `393c28a` retest showed tooltips, including Launch bar, Canopy, Left DDI, Right DDI, and UFCD 3. A click did not move the switch. The left and right tooltips were swapped, and the MPCD hover missed.
 - [x] No official Hornet cockpit assets are present. The mesh and Lua are original.
 - [x] Cockpit triangle count is recorded. LOD0 is 372 triangles.
 
