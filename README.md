@@ -2,7 +2,7 @@
 
 Community full-fidelity DCS World module for the Boeing F/A-18E Super Hornet, with a default look inspired by the aircraft flown in *Top Gun: Maverick*.
 
-This repository currently holds the **implementation plan**. No flyable module is shipped yet. An AI agent or developer should start at [`docs/00-INDEX.md`](docs/00-INDEX.md) and implement phases in order.
+The implementation plan is merged. Phase 00 creates the module skeleton. No flyable aircraft is shipped until Phase 01. Start at [`docs/00-INDEX.md`](docs/00-INDEX.md).
 
 ## Target
 

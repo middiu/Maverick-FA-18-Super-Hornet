@@ -40,11 +40,11 @@ Turn the empty repository into a project an implementation agent can build witho
 
 ## Acceptance checklist
 
-- [ ] Repository tree matches `docs/05-ARCHITECTURE.md`
-- [ ] License and gitignore exist
-- [ ] Asset register exists and is empty of unlicensed files
-- [ ] Compatibility doc names the current stable DCS version
-- [ ] Phase 00 issue is updated with the commit hash
+- [x] Repository tree matches `docs/05-ARCHITECTURE.md`
+- [x] License and gitignore exist
+- [x] Asset register exists and is empty of unlicensed files
+- [x] Compatibility doc names the current stable DCS version
+- [ ] Phase 00 issue is updated with the commit hash. Blocked if the agent token cannot comment on issues.
 
 ## Do not do in this phase
 
