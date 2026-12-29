@@ -17,8 +17,25 @@ Install these on the development machine before later phases. Phase 00 only reco
 
 Do not commit machine-specific paths. If a script needs the DCS install or Saved Games profile, read them from the environment or from `local-dcs-path.txt`, which is gitignored.
 
+## Phase 01 offline checks
+
+```powershell
+python tools/build/make_placeholder_textures.py
+python tools/build/check_phase01.py
+```
+
+Regenerate the placeholder EDM files with Blender 4.5 LTS and the official exporter zip:
+
+```powershell
+blender --background --python tools/build/export_placeholder.py -- path\to\io_scene_edm-271648.zip
+```
+
+The generated `.blend` files stay local. They embed the exporter material node groups and are gitignored.
+
 ## What this environment had on 29 Dec 2026
 
-- CMake and Git were present
-- DCS World, Blender, Lua, and Visual Studio were not installed
+- CMake, Git, and Python 3.12 were present
+- DCS World and Visual Studio were not installed
+- Blender 4.5.18 portable and `io_scene_edm-271648.zip` were downloaded for the placeholder export
+- Lua syntax was checked with the Python `lupa` package
 - In-sim load and flight tests cannot run here until DCS World is installed

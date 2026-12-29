@@ -4,6 +4,8 @@
 *.user
 *.blend1
 *.blend2
+assets_src/external/FA-18E-placeholder.blend
+assets_src/cockpit/Cockpit_FA-18E-placeholder.blend
 __pycache__/
 *.pyc
 local-dcs-path.txt

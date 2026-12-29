@@ -29,12 +29,21 @@ Make DCS load a new aircraft named F/A-18E from Saved Games and allow the player
 
 ## Acceptance checklist
 
-- [ ] `Saved Games\DCS\Mods\aircraft\FA-18E\entry.lua` loads without Lua errors
-- [ ] Mission editor lists F/A-18E
-- [ ] Player can enter the aircraft
-- [ ] Hot start allows taxi or at least throttle response
-- [ ] No files were written into the DCS program folder
-- [ ] Changelog notes the temporary SFM
+- [ ] `Saved Games\DCS\Mods\aircraft\FA-18E\entry.lua` loads without Lua errors. Blocked: DCS World is not installed in the agent environment.
+- [ ] Mission editor lists F/A-18E. Blocked: DCS World is not installed.
+- [ ] Player can enter the aircraft. Blocked: DCS World is not installed.
+- [ ] Hot start allows taxi or at least throttle response. Blocked: DCS World is not installed.
+- [x] No files were written into the DCS program folder. `tools/install/Install-FA18E.ps1` copies only into a Saved Games profile path and refuses an Eagle Dynamics program-folder destination.
+- [x] Changelog notes the temporary SFM
+
+Offline checks run on 29 Dec 2026:
+
+- 16 module Lua files compiled
+- `entry.lua` contains the architecture contract markers
+- Placeholder `FA-18E.edm`, `FA-18E-crush.edm`, and `Cockpit_FA-18E.edm` exported with Blender 4.5.18 and `io_scene_edm-271648.zip`
+- Installer copied the module into a temporary Saved Games-style folder
+
+Leave the phase issue open until the in-sim load and flight checks pass.
 
 ## Notes for the next phase
 

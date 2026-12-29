@@ -37,6 +37,14 @@ Phase 00 recheck, 29 Dec 2026:
 - A-29B `entry.lua` remains a public SFM reference: https://github.com/luizrenault/a-29b-community/blob/main/entry.lua
 - A-29B README says Lua systems may be reused in other non-paid DCS modules. Still reimplement; do not copy files unless a later phase records the exact license grant in the asset register.
 
+Phase 01 recheck, 29 Dec 2026:
+
+- Plugin layout rechecked against https://forum.dcs.world/topic/74145-dcs-mods-structure-how-to-create-your-plugin-from-scratch/
+- SFM jet engine tables use `typeng = 1` and combined thrust in newtons. Public notes say the turbofan type is unused. Sources: https://forum.dcs.world/topic/77675-which-files-control-the-flight-model/ and the public SFM parameter notes attached on the ED forum.
+- EDM export needs an `EDM_Default_Material` node. Mesh front faces +X. Source: https://modding.caffeinesimulations.com/EDM-Export/Mesh/
+- Blender 4.5.18 LTS portable zip is available from the Blender mirror. The official download host returned HTTP 403 from this environment.
+- Do not register the skeleton with `{nil, old = 6}` or another FC3 donor cockpit. That path borrows another module's cockpit.
+
 ## Aircraft public data
 
 | Topic | Source |
