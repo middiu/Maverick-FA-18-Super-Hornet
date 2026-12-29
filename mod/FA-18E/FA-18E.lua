@@ -96,6 +96,9 @@ FA_18E = {
 	M_nominal = M_EMPTY + M_FUEL * 0.5,
 	M_max = M_MAX,
 	M_fuel_max = M_FUEL,
+	-- Temporary equal split of the public 6,668 kg internal fuel. Tank geometry is not a public breakdown.
+	M_fuel_per_tank = {M_FUEL / 2, M_FUEL / 2},
+	defFuelRatio = 1.0, -- mission editor default: full internal fuel
 	H_max = 15240, -- m, 50,000 ft planning ceiling
 	average_fuel_consumption = 0.35, -- temporary AI estimate, kg/s class; not a measured TSFC
 	CAS_min = 60,

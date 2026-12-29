@@ -106,6 +106,20 @@ def make_material(name: str, texture: Path | None, tint: tuple[float, float, flo
     return material
 
 
+def make_canopy_material(name: str) -> bpy.types.Material:
+    # Opaque canopy hid the runway from the cockpit view.
+    material = make_material(name, None, (0.18, 0.22, 0.24))
+    for node in material.node_tree.nodes:
+        if node.bl_idname != "EdmDefaultShaderNodeType":
+            continue
+        node.transparency = "ALPHA_BLENDING"
+        if "Base Alpha*" in node.inputs:
+            node.inputs["Base Alpha*"].default_value = 0.18
+        if "Opacity Value" in node.inputs:
+            node.inputs["Opacity Value"].default_value = 0.18
+    return material
+
+
 def link_object(obj: bpy.types.Object, collection: bpy.types.Collection) -> None:
     for existing in list(obj.users_collection):
         existing.objects.unlink(obj)
@@ -840,7 +854,7 @@ def main() -> None:
     texture = ROOT / "mod" / "FA-18E" / "Textures" / "FA18E_grey.dds"
     grey = make_material("FA18E_Grey", texture)
     dark = make_material("FA18E_Dark", None, (0.12, 0.12, 0.13))
-    canopy_mat = make_material("FA18E_Canopy", None, (0.18, 0.22, 0.24))
+    canopy_mat = make_canopy_material("FA18E_Canopy")
     glow = make_material("FA18E_Burner", None, (0.85, 0.35, 0.08))
 
     lod0 = new_collection("LOD_0_80")

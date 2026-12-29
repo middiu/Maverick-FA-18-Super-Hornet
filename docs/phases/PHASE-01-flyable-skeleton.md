@@ -31,8 +31,8 @@ Make DCS load a new aircraft named F/A-18E from Saved Games and allow the player
 
 - [x] `Saved Games\DCS\Mods\aircraft\FA-18E\entry.lua` loads without Lua errors. On 29 Dec 2026, DCS 2.9.34.31370 loaded the Saved Games module and the main menu showed F/A-18E 0.1.0. `dcs.log` had no Lua errors. DCS also logged `ZipDriver: Failed to open zip archive` for `liveries\FA-18E\.gitkeep`. That placeholder file is removed in the Phase 02 branch.
 - [x] Mission editor lists F/A-18E. On 29 Dec 2026, searching `18E` showed F/A-18E and one aircraft was placed at Kutaisi as USA Player.
-- [ ] Player can enter the aircraft. The 29 Dec 2026 flight stayed on the F10 map because the unit did not spawn. `dcs.log` reported missing livery textures, `me_loadout.lua:1393` pairs on a nil table, no property record for cell `collision`, a corrupt damage model, and `FM Initialization failed`.
-- [ ] Hot start allows taxi or at least throttle response. Not reached, because the unit did not spawn.
+- [ ] Player can enter the aircraft. On 29 Dec 2026 the Phase 02 retest spawned the jet on the Kutaisi runway. F1 left the external view and filled the screen with close grey mesh. No outside world was visible. The canopy material was opaque.
+- [x] Hot start allows taxi or at least throttle response. On the same retest, PageUp raised speed from 0 to 13 and the jet moved forward. Pitch input lifted the nose. The F2 fuel readout stayed at 0%.
 - [x] No files were written into the DCS program folder. `tools/install/Install-FA18E.ps1` copies only into a Saved Games profile path and refuses an Eagle Dynamics program-folder destination.
 - [x] Changelog notes the temporary SFM
 
