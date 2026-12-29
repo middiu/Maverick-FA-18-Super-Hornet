@@ -1,5 +1,5 @@
-build/
-out/
+/build/
+/out/
 .vs/
 *.user
 *.blend1
@@ -7,3 +7,8 @@ out/
 __pycache__/
 *.pyc
 local-dcs-path.txt
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.obj

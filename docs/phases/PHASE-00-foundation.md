@@ -18,7 +18,7 @@ Turn the empty repository into a project an implementation agent can build witho
 ## Implementation steps
 
 1. Add `LICENSE` with the MIT text for original code and docs.
-2. Add `.gitignore` for `build/`, `*.dll`, `*.edm` intermediates if they are generated, Blender backups, and local DCS paths.
+2. Add `.gitignore` for `/build/`, `*.dll`, Blender backups, and local DCS paths. Ignore only the repository-root build folder so `tools/build/` stays tracked. Do not ignore shipped `.edm` files.
 3. Create the directory tree in `docs/05-ARCHITECTURE.md`. Empty directories may contain `.gitkeep`.
 4. Create `docs/ASSET-REGISTER.md` with a header row and no imported assets yet.
 5. Create `docs/ARGUMENT-MAP.md` and `docs/PARAMETER-MAP.md` with reserved ranges only.
@@ -40,11 +40,11 @@ Turn the empty repository into a project an implementation agent can build witho
 
 ## Acceptance checklist
 
-- [ ] Repository tree matches `docs/05-ARCHITECTURE.md`
-- [ ] License and gitignore exist
-- [ ] Asset register exists and is empty of unlicensed files
-- [ ] Compatibility doc names the current stable DCS version
-- [ ] Phase 00 issue is updated with the commit hash
+- [x] Repository tree matches `docs/05-ARCHITECTURE.md`
+- [x] License and gitignore exist
+- [x] Asset register exists and is empty of unlicensed files
+- [x] Compatibility doc names the current stable DCS version
+- [ ] Phase 00 issue is updated with the commit hash. Blocked if the agent token cannot comment on issues.
 
 ## Do not do in this phase
 

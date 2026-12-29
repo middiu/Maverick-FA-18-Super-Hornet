@@ -4,6 +4,7 @@
 
 Planning date: 29 December 2026.  
 Latest stable observed: **DCS World 2.9.34.31370**, 17 December 2026.  
+Rechecked during Phase 00 on 29 December 2026: still **2.9.34.31370**.  
 Source: https://updates.digitalcombatsimulator.com/
 
 ## Compatibility policy
@@ -19,6 +20,7 @@ Source: https://updates.digitalcombatsimulator.com/
 - Community aircraft load from Saved Games `Mods\aircraft`.
 - Steam and standalone both use the Saved Games profile. Some older installs still use `DCS.openbeta`.
 - The official Blender EDM exporter supports Blender 4.2 LTS, 4.5 LTS, and 5.1 LTS according to the exporter README current at planning time. Re-check before installing.
+- Exporter download page rechecked during Phase 00: latest file `io_scene_edm-271648.zip`, dated 23 Dec 2026. Source: https://mods.eagle.ru/blender_plugin/files.html
 
 ## Update checklist
 

@@ -30,6 +30,13 @@ An implementing agent must re-check these sources before building the related su
 
 Planning baseline observed on 29 Dec 2026: DCS World stable **2.9.34.31370**, released 17 Dec 2026. Official DCS still has F/A-18C only; there is no official Super Hornet module.
 
+Phase 00 recheck, 29 Dec 2026:
+
+- https://updates.digitalcombatsimulator.com/ still reports stable 2.9.34.31370
+- https://mods.eagle.ru/blender_plugin/files.html lists `io_scene_edm-271648.zip` as the newest exporter, dated 23 Dec 2026
+- A-29B `entry.lua` remains a public SFM reference: https://github.com/luizrenault/a-29b-community/blob/main/entry.lua
+- A-29B README says Lua systems may be reused in other non-paid DCS modules. Still reimplement; do not copy files unless a later phase records the exact license grant in the asset register.
+
 ## Aircraft public data
 
 | Topic | Source |
