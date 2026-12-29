@@ -20,6 +20,11 @@ local switches = {
 
 local state = {}
 
+-- Temporary check: see whether DCS moves the battery switch when the cockpit argument is set.
+local arg_test = get_param_handle("FA18E_ARG200_TEST")
+local elapsed = 0
+make_default_activity(0.2)
+
 function post_initialize()
 	for command, argument in pairs(switches) do
 		state[command] = 0
@@ -48,6 +53,21 @@ function SetCommand(command, value)
 	set_aircraft_draw_argument_value(argument, state[command])
 	-- Temporary check: the next DCS retest needs to know whether the click reached the device.
 	print_message_to_user(string.format("FA-18E click command %d value %.3f cockpit arg %s", command, value, tostring(get_cockpit_draw_argument_value(argument))))
+end
+
+function update()
+	elapsed = elapsed + 0.2
+	if elapsed < 8 or arg_test:get() > 0.5 then
+		return
+	end
+	arg_test:set(1)
+	local panel = GetDevice(0)
+	if panel == nil then
+		print_message_to_user("FA-18E main panel missing")
+		return
+	end
+	panel:set_argument_value(200, 1)
+	print_message_to_user("FA-18E set cockpit arg 200 to 1")
 end
 
 need_to_be_closed = false
