@@ -29,6 +29,8 @@ SHAPE_PATH = ROOT / "mod" / "FA-18E" / "Cockpit" / "Shapes" / "Cockpit_FA-18E.ed
 # so each clickspot keeps a non-unit scale that becomes the hover box.
 SWITCH_BOX = (0.06, 0.06, 0.07)
 BUTTON_BOX = (0.035, 0.035, 0.035)
+DISPLAY_BOX = (0.04, 0.12, 0.12)
+MPCD_BOX = (0.04, 0.18, 0.12)
 CLICKSPOTS = [
     ("PNT_BATTERY", (0.22, -0.40, -0.24), SWITCH_BOX),
     ("PNT_APU", (0.30, -0.40, -0.24), SWITCH_BOX),
@@ -44,9 +46,9 @@ CLICKSPOTS = [
     ("PNT_UFC_2", (0.545, -0.02, -0.12), BUTTON_BOX),
     ("PNT_UFC_3", (0.545, 0.02, -0.12), BUTTON_BOX),
     ("PNT_UFC_4", (0.545, 0.06, -0.12), BUTTON_BOX),
-    ("PNT_LDDI_1", (0.545, -0.20, -0.24), BUTTON_BOX),
-    ("PNT_RDDI_1", (0.545, 0.20, -0.24), BUTTON_BOX),
-    ("PNT_MPCD_1", (0.545, 0.0, -0.34), BUTTON_BOX),
+    ("PNT_LDDI_1", (0.545, -0.20, -0.24), DISPLAY_BOX),
+    ("PNT_RDDI_1", (0.545, 0.20, -0.24), DISPLAY_BOX),
+    ("PNT_MPCD_1", (0.545, 0.0, -0.34), MPCD_BOX),
 ]
 
 
@@ -59,15 +61,15 @@ def add_box(name, center, size, material, collection):
     return export_external.box_mesh(name, export_point(center), size, material, collection)
 
 
-def animate_switch(obj, argument: int, label: str, center: tuple[float, float, float]) -> None:
-    # Mesh vertices are authored in world space, and the object location stays at the origin.
-    # The pivot has to move onto the switch, or the click animation turns around the eye.
-    export_external.set_origin(obj, export_point(center))
+def animate_switch(obj, argument: int, label: str, center: tuple[float, float, float], collection) -> None:
+    # Animate a hinge empty, the same way the canopy and the external gear move.
+    # A rotation keyed on the mesh itself exported, and Model Viewer did not move the switch.
+    hinge = export_external.hinge(obj, obj.name + "_hinge", export_point(center), collection)
     export_external.animate_rotation(
-        obj,
+        hinge,
         argument,
         label,
-        [(0, (0.0, 0.0, 0.0)), (100, (0.0, 0.0, 0.0)), (200, (25.0, 0.0, 0.0))],
+        [(100, (0.0, 0.0, 0.0)), (200, (35.0, 0.0, 0.0))],
     )
 
 
@@ -144,7 +146,7 @@ def build() -> dict:
     ]
     for name, center, argument, label in switches:
         switch = add_box(name, center, (0.03, 0.03, 0.04), dark, lod)
-        animate_switch(switch, argument, label, center)
+        animate_switch(switch, argument, label, center, lod)
 
     for name, location, size in CLICKSPOTS:
         add_click_connector(name, location, size, lod)

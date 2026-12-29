@@ -46,6 +46,8 @@ function SetCommand(command, value)
 		state[command] = 0
 	end
 	set_aircraft_draw_argument_value(argument, state[command])
+	-- Temporary check: the next DCS retest needs to know whether the click reached the device.
+	print(string.format("FA-18E click command %d value %.3f cockpit arg %s", command, value, tostring(get_cockpit_draw_argument_value(argument))))
 end
 
 need_to_be_closed = false
