@@ -13,9 +13,9 @@ local function empty_station(number, order, x, y, z)
 		DisplayName = tostring(number),
 		UseFullConnectorPosition = true,
 		connector = "Pylon" .. tostring(number),
-		-- Mission editor iterates this list. An empty station still needs the clean entry.
-		Loadout = {
-			{ CLSID = "<CLEAN>" },
+		-- me_loadout.lua iterates pylon.Launchers. An empty station still needs the clean entry.
+		Launchers = {
+			{ CLSID = " ", arg_value = 0 },
 		},
 	}
 end
