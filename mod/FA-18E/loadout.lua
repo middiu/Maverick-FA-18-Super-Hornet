@@ -13,6 +13,10 @@ local function empty_station(number, order, x, y, z)
 		DisplayName = tostring(number),
 		UseFullConnectorPosition = true,
 		connector = "Pylon" .. tostring(number),
+		-- Mission editor iterates this list. An empty station still needs the clean entry.
+		Loadout = {
+			{ CLSID = "<CLEAN>" },
+		},
 	}
 end
 

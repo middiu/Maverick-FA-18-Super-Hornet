@@ -39,7 +39,7 @@ Replace the placeholder with a Super Hornet external model that looks correct at
 - [x] 11 pylon connectors exist
 - [x] LOD triangle counts are recorded. LOD0 1496, LOD1 956, LOD2 452.
 - [x] Asset register lists every imported source. No third-party mesh was imported.
-- [ ] Aircraft still loads in DCS. Pending the DCS machine load test.
+- [ ] Aircraft still loads in DCS. The Phase 01 placeholder did not spawn on 29 Dec 2026. Collision shells now use Damage.lua names `FUSELAGE_BOTTOM`, `WING_L_IN`, `WING_R_IN`, `TAIL_LEFT_SIDE`, and `TAIL_RIGHT_SIDE`. The Phase 02 shape has not been loaded yet.
 
 The mesh is an original blockout with Super Hornet proportions: caret intakes, LEX, swept wings, folding outer panels, canted twin tails, and 11 stations. It is not a finished production model.
 

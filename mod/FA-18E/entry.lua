@@ -60,8 +60,7 @@ dofile(current_mod_path .. "/FA-18E.lua")
 dofile(current_mod_path .. "/Views.lua")
 make_view_settings("FA-18E", ViewSettings, SnapViews)
 
--- Classic SFM: the aircraft table carries SFM_Data. No EFM DLL and no FC3 donor cockpit.
-FA_18E[1] = self_ID
-make_flyable("FA-18E", current_mod_path .. "/Cockpit/Scripts/", FA_18E, current_mod_path .. "/comm.lua")
+-- Classic SFM: nil selects SFM_Data on the aircraft table. No EFM DLL and no FC3 donor cockpit.
+make_flyable("FA-18E", current_mod_path .. "/Cockpit/Scripts/", nil, current_mod_path .. "/comm.lua")
 
 plugin_done()

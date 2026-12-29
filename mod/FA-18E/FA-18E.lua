@@ -219,6 +219,16 @@ FA_18E = {
 
 	Pylons = FA_18E_Pylons,
 
+	-- Cell indices follow Scripts\Aircrafts\_Common\Damage.lua.
+	-- Collision shell names in the EDM must match these cells.
+	Damage = {
+		[35] = {critical_damage = 8}, -- WING_L_IN
+		[36] = {critical_damage = 8}, -- WING_R_IN
+		[56] = {critical_damage = 6}, -- TAIL_LEFT_SIDE
+		[57] = {critical_damage = 6}, -- TAIL_RIGHT_SIDE
+		[82] = {critical_damage = 10}, -- FUSELAGE_BOTTOM
+	},
+
 	Tasks = {
 		aircraft_task(CAP),
 		aircraft_task(Intercept),

@@ -823,7 +823,7 @@ def build_crush() -> None:
     collection = new_collection("LOD_0_200")
     box_mesh("CrushFuselage", (-0.4, 0.0, 0.1), (8.5, 2.2, 1.1), grey, collection)
     box_mesh("CrushWing", (-0.8, 0.0, 0.0), (3.2, 7.5, 0.25), grey, collection)
-    add_collision("collision", (0.0, 0.0, 0.0), (9.0, 8.0, 1.6), collection)
+    add_collision("FUSELAGE_BOTTOM", (0.0, 0.0, 0.0), (9.0, 8.0, 1.6), collection)
 
 
 def main() -> None:
@@ -866,9 +866,12 @@ def main() -> None:
     add_connector("AFTERBURN_001", (-9.1, -0.52, 0.10), lod0)
     add_connector("AFTERBURN_002", (-9.1, 0.52, 0.10), lod0)
 
-    add_collision("collision_fuselage", (0.0, 0.0, 0.15), (LENGTH * 0.92, 2.5, 1.7), collision)
-    add_collision("collision_wing", (-0.6, 0.0, 0.12), (3.6, SPAN, 0.28), collision)
-    add_collision("collision_tail", (-7.1, 0.0, 1.3), (2.4, 2.2, 2.4), collision)
+    # Names must match Damage.lua cells. DCS logs "No property record" for any other shell name.
+    add_collision("FUSELAGE_BOTTOM", (0.0, 0.0, 0.15), (LENGTH * 0.92, 2.5, 1.7), collision)
+    add_collision("WING_L_IN", (-0.6, -SPAN / 4.0, 0.12), (3.6, SPAN / 2.0, 0.28), collision)
+    add_collision("WING_R_IN", (-0.6, SPAN / 4.0, 0.12), (3.6, SPAN / 2.0, 0.28), collision)
+    add_collision("TAIL_LEFT_SIDE", (-7.1, -0.7, 1.3), (2.4, 1.1, 2.4), collision)
+    add_collision("TAIL_RIGHT_SIDE", (-7.1, 0.7, 1.3), (2.4, 1.1, 2.4), collision)
 
     add_box_helper("BoundingBox", (0.0, 0.0, 0.2), (LENGTH + 1.2, SPAN + 0.6, HEIGHT + 0.4), "BOUNDING_BOX")
     add_box_helper("UserBox", (0.0, 0.0, 0.15), (LENGTH, SPAN, HEIGHT), "USER_BOX")
