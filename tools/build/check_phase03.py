@@ -40,6 +40,8 @@ def main() -> int:
         errors.append("mainpanel_init.lua does not load clickabledata.lua")
     if 'common_script_path .. "clickable_common.lua"' not in clickable:
         errors.append("clickabledata.lua does not load clickable_common.lua")
+    if "BOX_SIDE_Z_bottom" not in clickable or "side =" not in clickable:
+        errors.append("clickabledata.lua does not name the clickable box sides")
     for spot in REQUIRED_SPOTS:
         if spot not in clickable:
             errors.append(f"clickabledata.lua is missing {spot}")

@@ -13,6 +13,17 @@ use_pointer_name = true
 
 elements = {}
 
+-- Hover uses the connector box. A click uses the listed box sides.
+-- The working TF-51D switches on this DCS install name those sides.
+local click_sides = {
+	BOX_SIDE_X_top,
+	BOX_SIDE_X_bottom,
+	BOX_SIDE_Y_top,
+	BOX_SIDE_Y_bottom,
+	BOX_SIDE_Z_top,
+	BOX_SIDE_Z_bottom,
+}
+
 local function clickable(name, device, command, argument, hint)
 	elements[name] = {
 		class = { class_type.TUMB, class_type.TUMB },
@@ -26,6 +37,7 @@ local function clickable(name, device, command, argument, hint)
 		use_OBB = true,
 		animated = { true, true },
 		animation_speed = { 16, 16 },
+		side = { click_sides, click_sides },
 	}
 end
 
@@ -40,6 +52,7 @@ local function button(name, device, command, hint)
 		arg_lim = { { 0.0, 1.0 } },
 		updatable = true,
 		use_OBB = true,
+		side = { click_sides },
 	}
 end
 
