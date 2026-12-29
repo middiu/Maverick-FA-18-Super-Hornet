@@ -1,0 +1,49 @@
+dofile(LockOn_Options.script_path .. "command_defs.lua")
+dofile(LockOn_Options.script_path .. "devices.lua")
+
+elements = {}
+
+local function clickable(name, device, command, argument, hint)
+	elements[name] = {
+		class = { class_type.TUMB, class_type.TUMB },
+		hint = hint,
+		device = device,
+		action = { command, command },
+		arg = { argument, argument },
+		arg_value = { 1.0, -1.0 },
+		arg_lim = { { 0.0, 1.0 }, { 0.0, 1.0 } },
+		use_OBB = true,
+	}
+end
+
+local function button(name, device, command, hint)
+	elements[name] = {
+		class = { class_type.BTN },
+		hint = hint,
+		device = device,
+		action = { command },
+		arg = { 0 },
+		arg_value = { 0 },
+		arg_lim = { { 0.0, 1.0 } },
+		use_OBB = true,
+	}
+end
+
+clickable("PNT_BATTERY", devices.ELECTRIC_SYSTEM, Keys.Battery, 200, "Battery")
+clickable("PNT_APU", devices.ENGINE, Keys.APU, 201, "APU")
+clickable("PNT_CRANK_L", devices.ENGINE, Keys.CrankLeft, 202, "Left engine crank")
+clickable("PNT_CRANK_R", devices.ENGINE, Keys.CrankRight, 203, "Right engine crank")
+clickable("PNT_GEAR", devices.GEAR, Keys.Gear, 204, "Landing gear")
+clickable("PNT_FLAPS", devices.FLIGHT_CONTROLS, Keys.Flaps, 205, "Flaps")
+clickable("PNT_HOOK", devices.GEAR, Keys.Hook, 206, "Arresting hook")
+clickable("PNT_LAUNCH", devices.GEAR, Keys.LaunchBar, 207, "Launch bar")
+clickable("PNT_CANOPY", devices.ELECTRIC_SYSTEM, Keys.Canopy, 208, "Canopy")
+clickable("PNT_LIGHTS", devices.ELECTRIC_SYSTEM, Keys.Lights, 209, "Lights")
+
+button("PNT_UFC_1", devices.UFCD, Keys.UFC1, "UFCD 1")
+button("PNT_UFC_2", devices.UFCD, Keys.UFC2, "UFCD 2")
+button("PNT_UFC_3", devices.UFCD, Keys.UFC3, "UFCD 3")
+button("PNT_UFC_4", devices.UFCD, Keys.UFC4, "UFCD 4")
+button("PNT_LDDI_1", devices.LDDI, Keys.LDDI1, "Left DDI")
+button("PNT_RDDI_1", devices.RDDI, Keys.RDDI1, "Right DDI")
+button("PNT_MPCD_1", devices.MPCD, Keys.MPCD1, "MPCD")

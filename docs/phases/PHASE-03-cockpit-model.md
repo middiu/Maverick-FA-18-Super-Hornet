@@ -27,11 +27,11 @@ Provide a 3D F/A-18E cockpit with a correct Block II panel layout, clickspots, a
 
 ## Acceptance checklist
 
-- [ ] Pilot view sits in the seat and can see the HUD and all three head-down displays
-- [ ] Center display is visibly larger than the side DDIs
-- [ ] Clickspots exist for the cold-start control set
-- [ ] No official Hornet cockpit assets are present
-- [ ] Cockpit triangle count is recorded
+- [ ] Pilot view sits in the seat and can see the HUD and all three head-down displays. The DCS check is still open.
+- [x] Center display is visibly larger than the side DDIs. Export sizes: DDI 0.13 x 0.13 m, MPCD 0.22 x 0.16 m.
+- [x] Clickspots exist for the cold-start control set. Connectors and `clickabledata.lua` cover battery, APU, both cranks, gear, flaps, hook, launch bar, canopy, lights, UFCD keys, and one button on each head-down display.
+- [x] No official Hornet cockpit assets are present. The mesh and Lua are original.
+- [x] Cockpit triangle count is recorded. LOD0 is 372 triangles.
 
 ## Fidelity note
 

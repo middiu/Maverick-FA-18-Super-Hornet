@@ -40,5 +40,15 @@ Reserved ranges. Cockpit arguments are filled in Phase 03.
 | 90 | Left nozzle | closed | open | 02 |
 | 120 | Right LEX spoiler | closed | open | 02 |
 | 123 | Left LEX spoiler | closed | open | 02 |
+| 200 | Battery switch | off | on | 03 |
+| 201 | APU switch | off | on | 03 |
+| 202 | Left engine crank | off | crank | 03 |
+| 203 | Right engine crank | off | crank | 03 |
+| 204 | Gear handle | up | down | 03 |
+| 205 | Flap switch | up | down | 03 |
+| 206 | Hook handle | up | down | 03 |
+| 207 | Launch bar handle | up | down | 03 |
+| 208 | Canopy handle | closed | open | 03 |
+| 209 | Light switch | off | on | 03 |
 
 Argument 21 is the speedbrake on this model so it stays aligned with the Phase 01 `net_animation` list. Some public aircraft-argument lists use 21 for a drag chute. This aircraft has no drag chute.

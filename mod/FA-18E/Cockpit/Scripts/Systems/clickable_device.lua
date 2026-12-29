@@ -1,0 +1,51 @@
+-- Phase 03 clickable device. It stores the switch and moves the draw argument.
+-- Later phases replace this with the real electrical, engine, and gear logic.
+
+dofile(LockOn_Options.script_path .. "command_defs.lua")
+
+local dev = GetSelf()
+
+local switches = {
+	[Keys.Battery] = 200,
+	[Keys.APU] = 201,
+	[Keys.CrankLeft] = 202,
+	[Keys.CrankRight] = 203,
+	[Keys.Gear] = 204,
+	[Keys.Flaps] = 205,
+	[Keys.Hook] = 206,
+	[Keys.LaunchBar] = 207,
+	[Keys.Canopy] = 208,
+	[Keys.Lights] = 209,
+}
+
+local state = {}
+
+function post_initialize()
+	for command, argument in pairs(switches) do
+		state[command] = 0
+		dev:listen_command(command)
+		set_aircraft_draw_argument_value(argument, 0)
+	end
+	dev:listen_command(Keys.UFC1)
+	dev:listen_command(Keys.UFC2)
+	dev:listen_command(Keys.UFC3)
+	dev:listen_command(Keys.UFC4)
+	dev:listen_command(Keys.LDDI1)
+	dev:listen_command(Keys.RDDI1)
+	dev:listen_command(Keys.MPCD1)
+end
+
+function SetCommand(command, value)
+	local argument = switches[command]
+	if argument == nil then
+		return
+	end
+	if value > 0.5 then
+		state[command] = 1
+	else
+		state[command] = 0
+	end
+	set_aircraft_draw_argument_value(argument, state[command])
+end
+
+need_to_be_closed = false

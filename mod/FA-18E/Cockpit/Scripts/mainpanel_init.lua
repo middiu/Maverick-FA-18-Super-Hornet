@@ -1,4 +1,6 @@
--- Placeholder cockpit panel. The Phase 01 cockpit is an original box, not a borrowed Hornet pit.
+-- Original F/A-18E cockpit. The Phase 03 shape is a Block II layout blockout, not a borrowed Hornet pit.
+
+dofile(LockOn_Options.script_path .. "clickabledata.lua")
 
 shape_name = "Cockpit_FA-18E"
 is_EDM = true

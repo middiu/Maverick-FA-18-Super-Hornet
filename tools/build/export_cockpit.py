@@ -1,0 +1,168 @@
+"""Build and export the original Phase 03 F/A-18E cockpit.
+
+Run with Blender 4.5 LTS:
+  blender --background --python tools/build/export_cockpit.py -- <exporter_zip>
+
+The cockpit origin is the pilot eye. Views.lua places that origin with CockpitLocalPoint.
+Blender frame: +X nose, +Z up, +Y right.
+No official Hornet cockpit mesh or texture is imported.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import bpy
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import export_external  # noqa: E402
+
+REPORT_PATH = ROOT / "build" / "phase03-export-report.json"
+SHAPE_PATH = ROOT / "mod" / "FA-18E" / "Cockpit" / "Shapes" / "Cockpit_FA-18E.edm"
+
+# name, location, used by clickabledata.lua
+CLICKSPOTS = [
+    ("PNT_BATTERY", (0.22, -0.40, -0.28)),
+    ("PNT_APU", (0.30, -0.40, -0.28)),
+    ("PNT_CRANK_L", (0.38, -0.40, -0.28)),
+    ("PNT_CRANK_R", (0.46, -0.40, -0.28)),
+    ("PNT_GEAR", (0.50, -0.34, -0.18)),
+    ("PNT_FLAPS", (0.18, -0.40, -0.22)),
+    ("PNT_HOOK", (0.54, 0.36, -0.20)),
+    ("PNT_LAUNCH", (0.46, 0.36, -0.20)),
+    ("PNT_CANOPY", (0.10, 0.40, -0.16)),
+    ("PNT_LIGHTS", (0.26, 0.40, -0.22)),
+    ("PNT_UFC_1", (0.53, -0.06, -0.10)),
+    ("PNT_UFC_2", (0.53, -0.02, -0.10)),
+    ("PNT_UFC_3", (0.53, 0.02, -0.10)),
+    ("PNT_UFC_4", (0.53, 0.06, -0.10)),
+    ("PNT_LDDI_1", (0.53, -0.24, -0.16)),
+    ("PNT_RDDI_1", (0.53, 0.24, -0.16)),
+    ("PNT_MPCD_1", (0.53, -0.08, -0.30)),
+]
+
+
+def add_box(name, center, size, material, collection):
+    return export_external.box_mesh(name, center, size, material, collection)
+
+
+def animate_switch(obj, argument: int, label: str) -> None:
+    export_external.set_origin(obj, tuple(obj.location))
+    export_external.animate_rotation(
+        obj,
+        argument,
+        label,
+        [(0, (0.0, 0.0, 0.0)), (100, (0.0, 0.0, 0.0)), (200, (25.0, 0.0, 0.0))],
+    )
+
+
+def build() -> dict:
+    export_external.clear_scene()
+    panel = export_external.make_material("FA18E_Cockpit", ROOT / "mod" / "FA-18E" / "Cockpit" / "Textures" / "FA18E_cockpit.dds")
+    dark = export_external.make_material("FA18E_PitDark", None, (0.08, 0.09, 0.10))
+    glass = export_external.make_canopy_material("FA18E_HUDGlass")
+    ddi = export_external.make_material("FA18E_DDI", None, (0.05, 0.12, 0.08))
+    mpcd = export_external.make_material("FA18E_MPCD", None, (0.04, 0.10, 0.16))
+    seat_mat = export_external.make_material("FA18E_Seat", None, (0.12, 0.12, 0.13))
+
+    lod = export_external.new_collection("LOD_0_10")
+
+    add_box("TubFloor", (0.05, 0.0, -0.42), (1.55, 0.86, 0.04), dark, lod)
+    add_box("TubLeft", (0.05, -0.44, -0.18), (1.55, 0.04, 0.46), panel, lod)
+    add_box("TubRight", (0.05, 0.44, -0.18), (1.55, 0.04, 0.46), panel, lod)
+    add_box("TubRear", (-0.70, 0.0, -0.16), (0.05, 0.86, 0.50), panel, lod)
+    add_box("GlareShield", (0.62, 0.0, -0.02), (0.16, 0.62, 0.05), dark, lod)
+    add_box("MainPanel", (0.58, 0.0, -0.24), (0.06, 0.62, 0.38), panel, lod)
+    add_box("LeftConsole", (0.18, -0.40, -0.26), (0.70, 0.16, 0.08), panel, lod)
+    add_box("RightConsole", (0.18, 0.40, -0.26), (0.70, 0.16, 0.08), panel, lod)
+
+    # HUD combiner sits above the glare shield, in front of the eye.
+    add_box("HUDCombiner", (0.52, 0.0, 0.08), (0.01, 0.16, 0.12), glass, lod)
+    add_box("HUDFrame", (0.54, 0.0, 0.02), (0.04, 0.20, 0.03), dark, lod)
+
+    # Displays sit on the pilot-facing side of the main panel. The panel front is x=0.55.
+    # Side DDIs are smaller than the center MPCD.
+    add_box("UFCD", (0.545, 0.0, -0.12), (0.012, 0.18, 0.08), ddi, lod)
+    add_box("LDDI", (0.545, -0.20, -0.24), (0.012, 0.13, 0.13), ddi, lod)
+    add_box("RDDI", (0.545, 0.20, -0.24), (0.012, 0.13, 0.13), ddi, lod)
+    add_box("MPCD", (0.545, 0.0, -0.34), (0.012, 0.22, 0.16), mpcd, lod)
+
+    add_box("Stick", (0.22, 0.0, -0.28), (0.04, 0.04, 0.22), dark, lod)
+    add_box("ThrottleLeft", (0.16, -0.36, -0.20), (0.10, 0.05, 0.04), dark, lod)
+    add_box("ThrottleRight", (0.16, -0.30, -0.20), (0.10, 0.05, 0.04), dark, lod)
+
+    add_box("SeatPan", (-0.28, 0.0, -0.34), (0.38, 0.36, 0.06), seat_mat, lod)
+    add_box("SeatBack", (-0.46, 0.0, -0.08), (0.08, 0.36, 0.48), seat_mat, lod)
+    add_box("Headrest", (-0.46, 0.0, 0.18), (0.08, 0.22, 0.10), seat_mat, lod)
+
+    canopy = add_box("CockpitCanopyRail", (0.10, 0.0, 0.28), (1.20, 0.70, 0.02), glass, lod)
+    canopy_hinge = export_external.add_empty("CockpitCanopyHinge", (-0.45, 0.0, 0.22), lod)
+    export_external.parent_keep(canopy, canopy_hinge)
+    export_external.animate_rotation(
+        canopy_hinge,
+        38,
+        "cockpit_canopy",
+        [(100, (0.0, 0.0, 0.0)), (200, (0.0, -35.0, 0.0))],
+    )
+
+    switches = [
+        ("SW_Battery", (0.22, -0.40, -0.24), 200, "battery"),
+        ("SW_APU", (0.30, -0.40, -0.24), 201, "apu"),
+        ("SW_CrankL", (0.38, -0.40, -0.24), 202, "crank_l"),
+        ("SW_CrankR", (0.46, -0.40, -0.24), 203, "crank_r"),
+        ("SW_Gear", (0.50, -0.34, -0.16), 204, "gear_handle"),
+        ("SW_Flaps", (0.18, -0.40, -0.20), 205, "flap_switch"),
+        ("SW_Hook", (0.54, 0.36, -0.18), 206, "hook_handle"),
+        ("SW_Launch", (0.46, 0.36, -0.18), 207, "launch_handle"),
+        ("SW_Canopy", (0.10, 0.40, -0.14), 208, "canopy_handle"),
+        ("SW_Lights", (0.26, 0.40, -0.20), 209, "light_switch"),
+    ]
+    for name, center, argument, label in switches:
+        switch = add_box(name, center, (0.03, 0.03, 0.04), dark, lod)
+        animate_switch(switch, argument, label)
+
+    for name, location in CLICKSPOTS:
+        export_external.add_connector(name, location, lod)
+
+    bpy.context.view_layer.update()
+    triangles = export_external.triangle_count(lod)
+    report = {
+        "triangles": triangles,
+        "clickspots": [name for name, _location in CLICKSPOTS],
+        "displays": {
+            "LDDI_m": [0.13, 0.13],
+            "RDDI_m": [0.13, 0.13],
+            "MPCD_m": [0.22, 0.16],
+        },
+        "eye_origin": [0.0, 0.0, 0.0],
+    }
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return report
+
+
+def main() -> None:
+    args = export_external.argv_after_dash()
+    if not args:
+        raise SystemExit("Pass the EDM exporter zip path after --")
+    zip_path = Path(args[0])
+    if not zip_path.is_file():
+        raise SystemExit(f"Exporter zip not found: {zip_path}")
+    export_external.enable_exporter(zip_path)
+    report = build()
+    if report["triangles"] > 180000:
+        raise SystemExit("Cockpit triangle count exceeds the performance budget")
+    blend_path = ROOT / "assets_src" / "cockpit" / "Cockpit_FA-18E.blend"
+    blend_path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+    export_external.export_edm(SHAPE_PATH)
+    print("Exported Phase 03 cockpit EDM.")
+
+
+if __name__ == "__main__":
+    main()

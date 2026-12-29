@@ -1,5 +1,4 @@
--- Custom cockpit commands start at 10000. Phase 01 has no clickables yet.
--- Later phases add commands here and keep this start value.
+-- Custom cockpit commands start at 10000. Keep this start value stable.
 
 start_command = 10000
 local command_counter = start_command - 1
@@ -9,4 +8,24 @@ local function counter()
 	return command_counter
 end
 
-device_commands = {}
+Keys = {
+	Battery = counter(),
+	APU = counter(),
+	CrankLeft = counter(),
+	CrankRight = counter(),
+	Gear = counter(),
+	Flaps = counter(),
+	Hook = counter(),
+	LaunchBar = counter(),
+	Canopy = counter(),
+	Lights = counter(),
+	UFC1 = counter(),
+	UFC2 = counter(),
+	UFC3 = counter(),
+	UFC4 = counter(),
+	LDDI1 = counter(),
+	RDDI1 = counter(),
+	MPCD1 = counter(),
+}
+
+device_commands = Keys
