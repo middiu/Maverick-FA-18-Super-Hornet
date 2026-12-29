@@ -27,7 +27,7 @@ Provide a 3D F/A-18E cockpit with a correct Block II panel layout, clickspots, a
 
 ## Acceptance checklist
 
-- [ ] Pilot view sits in the seat and can see the HUD and all three head-down displays. On 29 Dec 2026 the first DCS check did not load this cockpit. `clickabledata.lua` failed because `class_type` was nil, and DCS then used another cockpit. The retest is still open.
+- [ ] Pilot view sits in the seat and can see the HUD and all three head-down displays. On 29 Dec 2026 two DCS checks did not load this cockpit. `clickabledata.lua` failed because `class_type` was nil, and DCS then used the Su-25T cockpit. The retest after loading `clickable_common.lua` is still open.
 - [x] Center display is visibly larger than the side DDIs. Export sizes: DDI 0.13 x 0.13 m, MPCD 0.22 x 0.16 m.
 - [x] Clickspots exist for the cold-start control set. Connectors and `clickabledata.lua` cover battery, APU, both cranks, gear, flaps, hook, launch bar, canopy, lights, UFCD keys, and one button on each head-down display.
 - [x] No official Hornet cockpit assets are present. The mesh and Lua are original.

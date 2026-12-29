@@ -1,5 +1,5 @@
--- class_type lives in the common cockpit scripts. Without this file, mainpanel_init fails and DCS drops the cockpit.
-dofile(LockOn_Options.common_script_path .. "elements_defs.lua")
+-- class_type is defined in clickable_common.lua. Without it, mainpanel_init fails and DCS drops the cockpit.
+dofile(LockOn_Options.common_script_path .. "clickable_common.lua")
 dofile(LockOn_Options.script_path .. "command_defs.lua")
 dofile(LockOn_Options.script_path .. "devices.lua")
 

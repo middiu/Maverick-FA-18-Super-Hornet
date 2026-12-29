@@ -38,8 +38,8 @@ def main() -> int:
     mainpanel = MAINPANEL.read_text(encoding="utf-8")
     if "clickabledata.lua" not in mainpanel:
         errors.append("mainpanel_init.lua does not load clickabledata.lua")
-    if 'common_script_path .. "elements_defs.lua"' not in clickable:
-        errors.append("clickabledata.lua does not load elements_defs.lua")
+    if 'common_script_path .. "clickable_common.lua"' not in clickable:
+        errors.append("clickabledata.lua does not load clickable_common.lua")
     for spot in REQUIRED_SPOTS:
         if spot not in clickable:
             errors.append(f"clickabledata.lua is missing {spot}")
