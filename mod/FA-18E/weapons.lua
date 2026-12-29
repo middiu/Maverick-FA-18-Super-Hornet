@@ -1,0 +1,1 @@
+-- Phase 01 ships no custom weapons. Stock DCS CLSIDs are added in Phase 10.

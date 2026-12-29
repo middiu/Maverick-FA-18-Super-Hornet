@@ -2,7 +2,13 @@
 
 Community full-fidelity DCS World module for the Boeing F/A-18E Super Hornet, with a default look inspired by the aircraft flown in *Top Gun: Maverick*.
 
-The implementation plan is merged. Phase 00 creates the module skeleton. No flyable aircraft is shipped until Phase 01. Start at [`docs/00-INDEX.md`](docs/00-INDEX.md).
+The implementation plan is merged. Phase 01 adds a flyable skeleton with a temporary SFM and a disposable placeholder mesh. In-sim load testing still needs DCS World. Start at [`docs/00-INDEX.md`](docs/00-INDEX.md).
+
+Install into Saved Games only:
+
+```powershell
+powershell -File tools/install/Install-FA18E.ps1
+```
 
 ## Target
 
