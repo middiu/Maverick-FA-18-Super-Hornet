@@ -12,6 +12,7 @@
 - Phase 03: the cockpit export flips Y so the left console stays on the left, clickspots sit on their controls, and switches are marked animated.
 - Phase 03: cockpit switches now rotate on hinge empties. Model Viewer moved the canopy on argument 38 and left the battery switch still when the rotation was keyed on the mesh.
 - Phase 03: clickable elements now name the connector box sides. Hover tooltips appeared without those sides, and a click did not move the battery switch.
+- Phase 03: cockpit switches use arguments 450–459. Arguments 200–209 are DCS external light arguments. A click now sets the cockpit argument.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.

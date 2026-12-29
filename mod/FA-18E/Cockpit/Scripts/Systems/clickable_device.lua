@@ -6,22 +6,22 @@ dofile(LockOn_Options.script_path .. "command_defs.lua")
 local dev = GetSelf()
 
 local switches = {
-	[Keys.Battery] = 200,
-	[Keys.APU] = 201,
-	[Keys.CrankLeft] = 202,
-	[Keys.CrankRight] = 203,
-	[Keys.Gear] = 204,
-	[Keys.Flaps] = 205,
-	[Keys.Hook] = 206,
-	[Keys.LaunchBar] = 207,
-	[Keys.Canopy] = 208,
-	[Keys.Lights] = 209,
+	[Keys.Battery] = 450,
+	[Keys.APU] = 451,
+	[Keys.CrankLeft] = 452,
+	[Keys.CrankRight] = 453,
+	[Keys.Gear] = 454,
+	[Keys.Flaps] = 455,
+	[Keys.Hook] = 456,
+	[Keys.LaunchBar] = 457,
+	[Keys.Canopy] = 458,
+	[Keys.Lights] = 459,
 }
 
 local state = {}
 
 -- Temporary check: see whether DCS moves the battery switch when the cockpit argument is set.
-local arg_test = get_param_handle("FA18E_ARG200_TEST")
+local arg_test = get_param_handle("FA18E_ARG450_TEST")
 local elapsed = 0
 make_default_activity(0.2)
 
@@ -29,7 +29,6 @@ function post_initialize()
 	for command, argument in pairs(switches) do
 		state[command] = 0
 		dev:listen_command(command)
-		set_aircraft_draw_argument_value(argument, 0)
 	end
 	dev:listen_command(Keys.UFC1)
 	dev:listen_command(Keys.UFC2)
@@ -51,9 +50,16 @@ function SetCommand(command, value)
 	else
 		state[command] = 0
 	end
-	set_aircraft_draw_argument_value(argument, state[command])
+	local panel = GetDevice(0)
+	if panel ~= nil then
+		panel:set_argument_value(argument, state[command])
+	end
 	-- Temporary check: the next DCS retest needs to know whether the click reached the device.
-	print_message_to_user(string.format("FA-18E click command %d value %.3f cockpit arg %s", command, value, tostring(get_cockpit_draw_argument_value(argument))))
+	local cockpit_arg = "missing"
+	if panel ~= nil then
+		cockpit_arg = string.format("%.3f", panel:get_argument_value(argument))
+	end
+	print_message_to_user(string.format("FA-18E click command %d value %.3f cockpit arg %s", command, value, cockpit_arg))
 end
 
 function update()
@@ -67,11 +73,11 @@ function update()
 		print_message_to_user("FA-18E main panel missing")
 		return
 	end
-	panel:set_argument_value(200, 1)
+	panel:set_argument_value(450, 1)
 	panel:set_argument_value(38, 1)
-	local battery = panel:get_argument_value(200)
+	local battery = panel:get_argument_value(450)
 	local canopy = panel:get_argument_value(38)
-	print_message_to_user(string.format("FA-18E set cockpit arg 200 to 1 read %.3f canopy %.3f", battery, canopy), 20)
+	print_message_to_user(string.format("FA-18E set cockpit arg 450 to 1 read %.3f canopy %.3f", battery, canopy), 20)
 end
 
 need_to_be_closed = false

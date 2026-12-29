@@ -42,6 +42,8 @@ def main() -> int:
         errors.append("clickabledata.lua does not load clickable_common.lua")
     if "BOX_SIDE_Z_bottom" not in clickable or "side =" not in clickable:
         errors.append("clickabledata.lua does not name the clickable box sides")
+    if ", 450," not in clickable or ", 200," in clickable:
+        errors.append("clickabledata.lua does not keep the battery switch on argument 450")
     for spot in REQUIRED_SPOTS:
         if spot not in clickable:
             errors.append(f"clickabledata.lua is missing {spot}")
