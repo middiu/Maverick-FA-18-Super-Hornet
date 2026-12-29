@@ -1,5 +1,15 @@
+-- class_type lives in the common cockpit scripts. Without this file, mainpanel_init fails and DCS drops the cockpit.
+dofile(LockOn_Options.common_script_path .. "elements_defs.lua")
 dofile(LockOn_Options.script_path .. "command_defs.lua")
 dofile(LockOn_Options.script_path .. "devices.lua")
+
+cursor_mode = {
+	CUMODE_CLICKABLE = 0,
+	CUMODE_CLICKABLE_AND_CAMERA = 1,
+	CUMODE_CAMERA = 2,
+}
+clickable_mode_initial_status = cursor_mode.CUMODE_CLICKABLE_AND_CAMERA
+use_pointer_name = true
 
 elements = {}
 
