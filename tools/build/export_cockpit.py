@@ -32,10 +32,10 @@ BUTTON_BOX = (0.035, 0.035, 0.035)
 DISPLAY_BOX = (0.04, 0.12, 0.12)
 MPCD_BOX = (0.04, 0.18, 0.12)
 CLICKSPOTS = [
-    ("PNT_BATTERY", (0.22, -0.40, -0.24), SWITCH_BOX),
-    ("PNT_APU", (0.30, -0.40, -0.24), SWITCH_BOX),
-    ("PNT_CRANK_L", (0.38, -0.40, -0.24), SWITCH_BOX),
-    ("PNT_CRANK_R", (0.46, -0.40, -0.24), SWITCH_BOX),
+    ("PNT_BATTERY", (0.22, -0.40, -0.19), SWITCH_BOX),
+    ("PNT_APU", (0.30, -0.40, -0.19), SWITCH_BOX),
+    ("PNT_CRANK_L", (0.38, -0.40, -0.19), SWITCH_BOX),
+    ("PNT_CRANK_R", (0.46, -0.40, -0.19), SWITCH_BOX),
     ("PNT_GEAR", (0.50, -0.34, -0.16), SWITCH_BOX),
     ("PNT_FLAPS", (0.18, -0.40, -0.20), SWITCH_BOX),
     ("PNT_HOOK", (0.54, 0.36, -0.18), SWITCH_BOX),
@@ -115,8 +115,10 @@ def build() -> dict:
     add_box("MPCD", (0.545, 0.0, -0.34), (0.012, 0.22, 0.16), mpcd, lod)
 
     add_box("Stick", (0.22, 0.0, -0.28), (0.04, 0.04, 0.22), dark, lod)
-    add_box("ThrottleLeft", (0.16, -0.36, -0.20), (0.10, 0.05, 0.04), dark, lod)
-    add_box("ThrottleRight", (0.16, -0.30, -0.20), (0.10, 0.05, 0.04), dark, lod)
+    # Keep the left throttle aft of the battery switch. At x=0.16 it hid that switch
+    # from the pilot view, and the Model Viewer scan then watched the APU box instead.
+    add_box("ThrottleLeft", (0.06, -0.36, -0.20), (0.10, 0.05, 0.04), dark, lod)
+    add_box("ThrottleRight", (0.06, -0.30, -0.20), (0.10, 0.05, 0.04), dark, lod)
 
     add_box("SeatPan", (-0.28, 0.0, -0.34), (0.38, 0.36, 0.06), seat_mat, lod)
     add_box("SeatBack", (-0.46, 0.0, -0.08), (0.08, 0.36, 0.48), seat_mat, lod)
@@ -133,10 +135,10 @@ def build() -> dict:
     )
 
     switches = [
-        ("SW_Battery", (0.22, -0.40, -0.24), 450, "battery"),
-        ("SW_APU", (0.30, -0.40, -0.24), 451, "apu"),
-        ("SW_CrankL", (0.38, -0.40, -0.24), 452, "crank_l"),
-        ("SW_CrankR", (0.46, -0.40, -0.24), 453, "crank_r"),
+        ("SW_Battery", (0.22, -0.40, -0.19), 450, "battery"),
+        ("SW_APU", (0.30, -0.40, -0.19), 451, "apu"),
+        ("SW_CrankL", (0.38, -0.40, -0.19), 452, "crank_l"),
+        ("SW_CrankR", (0.46, -0.40, -0.19), 453, "crank_r"),
         ("SW_Gear", (0.50, -0.34, -0.16), 454, "gear_handle"),
         ("SW_Flaps", (0.18, -0.40, -0.20), 455, "flap_switch"),
         ("SW_Hook", (0.54, 0.36, -0.18), 456, "hook_handle"),
