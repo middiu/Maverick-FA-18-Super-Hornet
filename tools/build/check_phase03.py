@@ -11,6 +11,7 @@ SHAPE = ROOT / "mod" / "FA-18E" / "Cockpit" / "Shapes" / "Cockpit_FA-18E.edm"
 REPORT = ROOT / "build" / "phase03-export-report.json"
 CLICKABLE = ROOT / "mod" / "FA-18E" / "Cockpit" / "Scripts" / "clickabledata.lua"
 MAINPANEL = ROOT / "mod" / "FA-18E" / "Cockpit" / "Scripts" / "mainpanel_init.lua"
+DEVICE = ROOT / "mod" / "FA-18E" / "Cockpit" / "Scripts" / "Systems" / "clickable_device.lua"
 
 REQUIRED_SPOTS = [
     "PNT_BATTERY",
@@ -46,6 +47,9 @@ def main() -> int:
         errors.append("clickabledata.lua does not name the clickable box sides")
     if ", 450," not in clickable or ", 200," in clickable:
         errors.append("clickabledata.lua does not keep the battery switch on argument 450")
+    device = DEVICE.read_text(encoding="utf-8")
+    if "set_argument_value" in device:
+        errors.append("clickable_device.lua still writes the cockpit argument from Lua")
     for spot in REQUIRED_SPOTS:
         if spot not in clickable:
             errors.append(f"clickabledata.lua is missing {spot}")
