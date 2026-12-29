@@ -124,12 +124,14 @@ def build_external(texture: Path) -> None:
 def build_cockpit(texture: Path) -> None:
     clear_scene()
     material = make_material("FA18E_Cockpit", texture)
-    # Open box the pilot sits inside. Eye point in Views.lua is near the front of this box.
-    add_box("CockpitFloor", (6.15, 0.0, 0.35), (2.2, 1.15, 0.06), material)
-    add_box("CockpitLeft", (6.15, -0.58, 0.95), (2.2, 0.06, 1.2), material)
-    add_box("CockpitRight", (6.15, 0.58, 0.95), (2.2, 0.06, 1.2), material)
-    add_box("CockpitRear", (5.05, 0.0, 0.95), (0.06, 1.15, 1.2), material)
-    add_box("CockpitDash", (7.15, 0.0, 0.85), (0.08, 1.05, 0.55), material)
+    # DCS places the cockpit origin at the eye. Views.lua CockpitLocalPoint is {6.15, 1.05, 0.0}.
+    # Blender frame: +X nose, +Z up, +Y right. These boxes are eye-relative and sit inside the canopy.
+    # Canopy at the eye: half width 0.48 m, sill 0.68 m, crown 1.38 m. Fuselage sill is about 0.72 m.
+    add_box("CockpitFloor", (0.05, 0.0, -0.30), (1.70, 0.78, 0.04), material)
+    add_box("CockpitLeft", (0.05, -0.40, -0.12), (1.70, 0.04, 0.36), material)
+    add_box("CockpitRight", (0.05, 0.40, -0.12), (1.70, 0.04, 0.36), material)
+    add_box("CockpitRear", (-0.78, 0.0, -0.12), (0.04, 0.78, 0.36), material)
+    add_box("CockpitDash", (0.72, 0.0, -0.22), (0.06, 0.70, 0.22), material)
 
 
 def build_crush(texture: Path) -> None:
@@ -150,6 +152,12 @@ def main() -> None:
 
     external_tex = ROOT / "mod" / "FA-18E" / "Textures" / "FA18E_grey.dds"
     cockpit_tex = ROOT / "mod" / "FA-18E" / "Cockpit" / "Textures" / "FA18E_cockpit.dds"
+
+    if "cockpit-only" in args:
+        build_cockpit(cockpit_tex)
+        export_edm(ROOT / "mod" / "FA-18E" / "Cockpit" / "Shapes" / "Cockpit_FA-18E.edm")
+        print("Exported the placeholder cockpit EDM.")
+        return
 
     build_external(external_tex)
     blend_path = ROOT / "assets_src" / "external" / "FA-18E-placeholder.blend"
