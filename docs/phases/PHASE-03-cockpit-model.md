@@ -1,0 +1,38 @@
+# Phase 03 — Cockpit model
+
+## Goal
+
+Provide a 3D F/A-18E cockpit with a correct Block II panel layout, clickspots, and a usable pilot view.
+
+## Prerequisites
+
+- Phase 02 external model loads
+- Public cockpit photos collected as references only
+
+## Research
+
+- Public-domain cockpit photo: https://commons.wikimedia.org/wiki/File:F-18E_cockpit_m02006112600499.jpg
+- Layout description: HUD, UFCD, LDDI, RDDI, center MPCD
+- Do not use DCS F/A-18C cockpit textures or meshes
+
+## Implementation steps
+
+1. Model the cockpit tub, glare shield, HUD combiner, UFCD, two DDIs, center display, left and right consoles, stick, dual throttles, and ejection seat.
+2. Place the eye point for a seated pilot. Check it in DCS and in VR if available.
+3. Create clickspots for every control that later checklists need: battery, APU, engine crank, throttles, gear, flaps, hook, launch bar, canopy, lights, UFC keys, DDI buttons.
+4. Animate switches and record arguments.
+5. Add a simple 6DOF canopy argument shared with the external model.
+6. Export cockpit EDM and hook it up in the aircraft definition.
+7. Add tooltips.
+
+## Acceptance checklist
+
+- [ ] Pilot view sits in the seat and can see the HUD and all three head-down displays
+- [ ] Center display is visibly larger than the side DDIs
+- [ ] Clickspots exist for the cold-start control set
+- [ ] No official Hornet cockpit assets are present
+- [ ] Cockpit triangle count is recorded
+
+## Fidelity note
+
+Displays may still be blank or show placeholder text. Phase 08 draws the real pages.
