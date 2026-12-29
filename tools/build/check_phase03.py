@@ -55,6 +55,11 @@ def main() -> int:
         for spot in REQUIRED_SPOTS:
             if spot not in report.get("clickspots", []):
                 errors.append(f"export report is missing {spot}")
+        boxes = report.get("clickspot_boxes_m", {})
+        for spot in REQUIRED_SPOTS:
+            size = boxes.get(spot)
+            if not size or min(size) >= 0.99:
+                errors.append(f"{spot} has no clickable box smaller than a unit connector")
     else:
         print("No local export report. Triangle count was not rechecked.")
     if errors:

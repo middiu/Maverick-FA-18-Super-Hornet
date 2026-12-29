@@ -8,6 +8,7 @@
 - Cockpit view: the fuselage crown is opened under the canopy, and the placeholder cockpit origin is the eye point. On 29 Dec 2026, F1 showed sky through the canopy.
 - Phase 03: replaced the placeholder cockpit box with an original Block II layout blockout, HUD, UFCD, two DDIs, a larger center MPCD, and clickspots for the cold-start controls.
 - Phase 03: `clickabledata.lua` loads `clickable_common.lua` so `class_type` is defined before the cockpit panel starts.
+- Phase 03: cockpit click connectors now export with a box scale. A unit-scale connector is a point, and the 29 Dec 2026 retest could not hover those points.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.

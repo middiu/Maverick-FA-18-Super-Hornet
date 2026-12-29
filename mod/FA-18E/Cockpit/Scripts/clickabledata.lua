@@ -22,6 +22,7 @@ local function clickable(name, device, command, argument, hint)
 		arg = { argument, argument },
 		arg_value = { 1.0, -1.0 },
 		arg_lim = { { 0.0, 1.0 }, { 0.0, 1.0 } },
+		updatable = true,
 		use_OBB = true,
 	}
 end
@@ -35,6 +36,7 @@ local function button(name, device, command, hint)
 		arg = { 0 },
 		arg_value = { 0 },
 		arg_lim = { { 0.0, 1.0 } },
+		updatable = true,
 		use_OBB = true,
 	}
 end

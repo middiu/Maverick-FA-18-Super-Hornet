@@ -24,25 +24,28 @@ import export_external  # noqa: E402
 REPORT_PATH = ROOT / "build" / "phase03-export-report.json"
 SHAPE_PATH = ROOT / "mod" / "FA-18E" / "Cockpit" / "Shapes" / "Cockpit_FA-18E.edm"
 
-# name, location, used by clickabledata.lua
+# name, location, box size in meters. DCS treats a connector scaled to 1,1,1 as a point,
+# so each clickspot keeps a non-unit scale that becomes the hover box.
+SWITCH_BOX = (0.06, 0.06, 0.07)
+BUTTON_BOX = (0.035, 0.035, 0.035)
 CLICKSPOTS = [
-    ("PNT_BATTERY", (0.22, -0.40, -0.28)),
-    ("PNT_APU", (0.30, -0.40, -0.28)),
-    ("PNT_CRANK_L", (0.38, -0.40, -0.28)),
-    ("PNT_CRANK_R", (0.46, -0.40, -0.28)),
-    ("PNT_GEAR", (0.50, -0.34, -0.18)),
-    ("PNT_FLAPS", (0.18, -0.40, -0.22)),
-    ("PNT_HOOK", (0.54, 0.36, -0.20)),
-    ("PNT_LAUNCH", (0.46, 0.36, -0.20)),
-    ("PNT_CANOPY", (0.10, 0.40, -0.16)),
-    ("PNT_LIGHTS", (0.26, 0.40, -0.22)),
-    ("PNT_UFC_1", (0.53, -0.06, -0.10)),
-    ("PNT_UFC_2", (0.53, -0.02, -0.10)),
-    ("PNT_UFC_3", (0.53, 0.02, -0.10)),
-    ("PNT_UFC_4", (0.53, 0.06, -0.10)),
-    ("PNT_LDDI_1", (0.53, -0.24, -0.16)),
-    ("PNT_RDDI_1", (0.53, 0.24, -0.16)),
-    ("PNT_MPCD_1", (0.53, -0.08, -0.30)),
+    ("PNT_BATTERY", (0.22, -0.40, -0.24), SWITCH_BOX),
+    ("PNT_APU", (0.30, -0.40, -0.24), SWITCH_BOX),
+    ("PNT_CRANK_L", (0.38, -0.40, -0.24), SWITCH_BOX),
+    ("PNT_CRANK_R", (0.46, -0.40, -0.24), SWITCH_BOX),
+    ("PNT_GEAR", (0.50, -0.34, -0.16), SWITCH_BOX),
+    ("PNT_FLAPS", (0.18, -0.40, -0.20), SWITCH_BOX),
+    ("PNT_HOOK", (0.54, 0.36, -0.18), SWITCH_BOX),
+    ("PNT_LAUNCH", (0.46, 0.36, -0.18), SWITCH_BOX),
+    ("PNT_CANOPY", (0.10, 0.40, -0.14), SWITCH_BOX),
+    ("PNT_LIGHTS", (0.26, 0.40, -0.20), SWITCH_BOX),
+    ("PNT_UFC_1", (0.545, -0.06, -0.10), BUTTON_BOX),
+    ("PNT_UFC_2", (0.545, -0.02, -0.10), BUTTON_BOX),
+    ("PNT_UFC_3", (0.545, 0.02, -0.10), BUTTON_BOX),
+    ("PNT_UFC_4", (0.545, 0.06, -0.10), BUTTON_BOX),
+    ("PNT_LDDI_1", (0.545, -0.24, -0.16), BUTTON_BOX),
+    ("PNT_RDDI_1", (0.545, 0.24, -0.16), BUTTON_BOX),
+    ("PNT_MPCD_1", (0.545, -0.08, -0.30), BUTTON_BOX),
 ]
 
 
@@ -58,6 +61,16 @@ def animate_switch(obj, argument: int, label: str) -> None:
         label,
         [(0, (0.0, 0.0, 0.0)), (100, (0.0, 0.0, 0.0)), (200, (25.0, 0.0, 0.0))],
     )
+
+
+def add_click_connector(name: str, location: tuple[float, float, float], size: tuple[float, float, float], collection) -> None:
+    empty = bpy.data.objects.new(name, None)
+    empty.empty_display_type = "CUBE"
+    empty.empty_display_size = 1.0
+    empty.location = location
+    empty.scale = size
+    collection.objects.link(empty)
+    empty.EDMProps.SPECIAL_TYPE = "CONNECTOR"
 
 
 def build() -> dict:
@@ -125,14 +138,15 @@ def build() -> dict:
         switch = add_box(name, center, (0.03, 0.03, 0.04), dark, lod)
         animate_switch(switch, argument, label)
 
-    for name, location in CLICKSPOTS:
-        export_external.add_connector(name, location, lod)
+    for name, location, size in CLICKSPOTS:
+        add_click_connector(name, location, size, lod)
 
     bpy.context.view_layer.update()
     triangles = export_external.triangle_count(lod)
     report = {
         "triangles": triangles,
-        "clickspots": [name for name, _location in CLICKSPOTS],
+        "clickspots": [name for name, _location, _size in CLICKSPOTS],
+        "clickspot_boxes_m": {name: list(size) for name, _location, size in CLICKSPOTS},
         "displays": {
             "LDDI_m": [0.13, 0.13],
             "RDDI_m": [0.13, 0.13],
