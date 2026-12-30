@@ -19,6 +19,7 @@
 - Phase 03: cockpit switches use arguments 101–110. On 30 Dec 2026, a DCS click on argument 450 reached the device and left the drawn cockpit argument at 0.000.
 - Phase 03: on `01442ac`, Model Viewer rotated the battery on argument 101. The DCS click still left the drawn argument at 0.000 and the lever unrotated. The next check reads that argument again one second after the click.
 - Phase 03: on `418b5e9`, the drawn argument stayed 0.000 one second after the battery click, and the lever stayed unrotated. The next check sets cockpit arguments 38 and 101 through parameter gauges.
+- Phase 03: on `5c34524`, a parameter gauge set argument 101 to 1 with no click. DCS drew the battery lever rotated, and the cockpit reported drawn battery 1.000.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.
