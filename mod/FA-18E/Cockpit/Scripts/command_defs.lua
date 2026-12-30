@@ -1,6 +1,5 @@
--- Custom cockpit commands start at 10000. Keep this start value stable.
-
-start_command = 10000
+-- DCS cockpit click commands start at 3000. Commands at 10000 reached the device, and the mouse click value stayed above 1.
+start_command = 3000
 local command_counter = start_command - 1
 
 local function counter()
