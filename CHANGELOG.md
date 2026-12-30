@@ -22,6 +22,7 @@
 - Phase 03: on `5c34524`, a parameter gauge set argument 101 to 1 with no click. DCS drew the battery lever rotated, and the cockpit reported drawn battery 1.000.
 - Phase 03: cockpit switches now use the TF-51D two-position side list and no longer set animated.
 - Phase 03: on `6d677b8`, the battery click reached the device, the drawn argument stayed 0.000, and the lever stayed unrotated. The next check invokes the battery clickable from Lua with value 1.
+- Phase 03: on `d4e2d8c`, Lua invoked the battery clickable with value 1. Argument 101 read 1.000, and the battery lever rotated. A mouse click still reports value 1.375.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.
