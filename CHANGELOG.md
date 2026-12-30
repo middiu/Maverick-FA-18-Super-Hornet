@@ -27,6 +27,7 @@
 - Phase 03: on `afd3ad5`, clickable-only cursor mode still left the battery click at value 1.375 and the lever upright. The APU click reported 3.375. Those values match electric device 1 and engine device 3, each plus 0.375.
 - Phase 03: on `82c83df`, a gear click reported value 5.375 and a UFCD 2 click reported value 7.250. The gear switch stayed still. Each mouse-click value matched that control's device id plus a fraction. Cockpit click commands now start at 3000.
 - Phase 03: on `196d7b4`, an APU mouse click on command 3001 reported value 1.000, drew argument 102 at 1.000, and tilted the APU lever. The battery click on command 3000 printed no click line. The first cockpit click command is now 3001.
+- Phase 03: on `d00ef20`, a battery mouse click reported value 1.000, drew argument 101 at 1.000, and moved the battery lever. The temporary click checks are removed.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.
