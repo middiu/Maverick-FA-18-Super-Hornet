@@ -17,6 +17,7 @@
 - Phase 03: the left throttle sits aft of the battery switch, and the left-console switches sit on the console. The earlier throttle position hid the battery switch from the pilot view.
 - Phase 03: a cockpit click leaves the switch argument to the clickable element. The TF-51D Fuel Booster on this DCS install moves that way. Writing the argument from Lua changed the value the panel could read, and the cockpit mesh stayed in the rest pose.
 - Phase 03: cockpit switches use arguments 101–110. On 30 Dec 2026, a DCS click on argument 450 reached the device and left the drawn cockpit argument at 0.000.
+- Phase 03: on `01442ac`, Model Viewer rotated the battery on argument 101. The DCS click still left the drawn argument at 0.000 and the lever unrotated. The next check reads that argument again one second after the click.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.

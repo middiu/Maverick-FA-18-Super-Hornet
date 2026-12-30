@@ -4,6 +4,13 @@
 dofile(LockOn_Options.script_path .. "command_defs.lua")
 
 local dev = GetSelf()
+local update_time_step = 0.1
+make_default_activity(update_time_step)
+
+-- Temporary check: SetCommand can run before the clickable element finishes moving the argument.
+local pending_command = nil
+local pending_argument = nil
+local pending_elapsed = 0
 
 local switches = {
 	Keys.Battery,
@@ -57,6 +64,28 @@ function SetCommand(command, value)
 		drawn = string.format("%.3f", get_cockpit_draw_argument_value(argument))
 	end
 	print_message_to_user(string.format("FA-18E click command %d value %.3f drawn arg %s", command, value, drawn))
+	if command == Keys.Battery or command == Keys.APU then
+		pending_command = command
+		pending_argument = argument
+		pending_elapsed = 0
+	end
+end
+
+function update()
+	if pending_argument == nil then
+		return
+	end
+	pending_elapsed = pending_elapsed + update_time_step
+	if pending_elapsed < 1.0 then
+		return
+	end
+	local drawn = "missing"
+	if get_cockpit_draw_argument_value ~= nil then
+		drawn = string.format("%.3f", get_cockpit_draw_argument_value(pending_argument))
+	end
+	print_message_to_user(string.format("FA-18E delayed command %d drawn arg %s", pending_command, drawn))
+	pending_argument = nil
+	pending_command = nil
 end
 
 need_to_be_closed = false
