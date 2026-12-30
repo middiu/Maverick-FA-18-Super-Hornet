@@ -43,8 +43,10 @@ def main() -> int:
         errors.append("mainpanel_init.lua does not load clickabledata.lua")
     if 'common_script_path .. "clickable_common.lua"' not in clickable:
         errors.append("clickabledata.lua does not load clickable_common.lua")
-    if "BOX_SIDE_Z_bottom" not in clickable or "side =" not in clickable:
+    if "BOX_SIDE_Z_bottom" not in clickable or "BOX_SIDE_Z_top" not in clickable or "side =" not in clickable:
         errors.append("clickabledata.lua does not name the clickable box sides")
+    if "animated" in clickable:
+        errors.append("clickabledata.lua still sets animated on the cockpit switches")
     if ", 101," not in clickable or ", 450," in clickable or ", 200," in clickable:
         errors.append("clickabledata.lua does not keep the battery switch on argument 101")
     device = DEVICE.read_text(encoding="utf-8")

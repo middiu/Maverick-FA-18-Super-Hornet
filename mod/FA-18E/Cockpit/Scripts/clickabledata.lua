@@ -14,7 +14,7 @@ use_pointer_name = true
 elements = {}
 
 -- Hover uses the connector box. A click uses the listed box sides.
--- The working TF-51D switches on this DCS install name those sides.
+-- Buttons keep every side. The working TF-51D two-position switch uses only the Z sides.
 local click_sides = {
 	BOX_SIDE_X_top,
 	BOX_SIDE_X_bottom,
@@ -25,19 +25,18 @@ local click_sides = {
 }
 
 local function clickable(name, device, command, argument, hint)
+	-- Match the TF-51D default_2_position_tumb fields. That switch moves on this DCS install.
 	elements[name] = {
 		class = { class_type.TUMB, class_type.TUMB },
 		hint = hint,
 		device = device,
 		action = { command, command },
 		arg = { argument, argument },
-		arg_value = { 1.0, -1.0 },
-		arg_lim = { { 0.0, 1.0 }, { 0.0, 1.0 } },
+		arg_value = { 1, -1 },
+		arg_lim = { { 0, 1 }, { 0, 1 } },
 		updatable = true,
 		use_OBB = true,
-		animated = { true, true },
-		animation_speed = { 16, 16 },
-		side = { click_sides, click_sides },
+		side = { { BOX_SIDE_Z_bottom }, { BOX_SIDE_Z_top } },
 	}
 end
 

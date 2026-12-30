@@ -20,19 +20,6 @@ night_texture_set_value = 0.1
 
 external_model_canopy_arg = 38
 
--- Temporary check: a parameter gauge is the Lua path that sets a cockpit draw argument.
-FA18E_CANOPY_GAUGE = CreateGauge("parameter")
-FA18E_CANOPY_GAUGE.parameter_name = "FA18E_CANOPY_TEST"
-FA18E_CANOPY_GAUGE.arg_number = 38
-FA18E_CANOPY_GAUGE.input = {0, 1}
-FA18E_CANOPY_GAUGE.output = {0, 1}
-
-FA18E_BATTERY_GAUGE = CreateGauge("parameter")
-FA18E_BATTERY_GAUGE.parameter_name = "FA18E_BATTERY_TEST"
-FA18E_BATTERY_GAUGE.arg_number = 101
-FA18E_BATTERY_GAUGE.input = {0, 1}
-FA18E_BATTERY_GAUGE.output = {0, 1}
-
 Z_test = {
 	near = 0.05,
 	far = 4.0,

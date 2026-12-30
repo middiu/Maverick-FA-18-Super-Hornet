@@ -12,13 +12,6 @@ local pending_command = nil
 local pending_argument = nil
 local pending_elapsed = 0
 
--- Temporary check: hold both gauges at 0, then set them so DCS can be checked for a drawn move.
-local canopy_param = get_param_handle("FA18E_CANOPY_TEST")
-local battery_param = get_param_handle("FA18E_BATTERY_TEST")
-local gauge_elapsed = 0
-local gauge_set = false
-local gauge_reported = false
-
 local switches = {
 	Keys.Battery,
 	Keys.APU,
@@ -78,24 +71,7 @@ function SetCommand(command, value)
 	end
 end
 
-local function drawn_arg(argument)
-	if get_cockpit_draw_argument_value == nil then
-		return "missing"
-	end
-	return string.format("%.3f", get_cockpit_draw_argument_value(argument))
-end
-
 function update()
-	gauge_elapsed = gauge_elapsed + update_time_step
-	if not gauge_set and gauge_elapsed >= 20.0 then
-		canopy_param:set(1)
-		battery_param:set(1)
-		gauge_set = true
-		print_message_to_user("FA-18E gauge set")
-	elseif gauge_set and not gauge_reported and gauge_elapsed >= 21.0 then
-		gauge_reported = true
-		print_message_to_user(string.format("FA-18E gauge drawn canopy %s battery %s", drawn_arg(38), drawn_arg(101)))
-	end
 	if pending_argument == nil then
 		return
 	end
