@@ -24,6 +24,7 @@
 - Phase 03: on `6d677b8`, the battery click reached the device, the drawn argument stayed 0.000, and the lever stayed unrotated. The next check invokes the battery clickable from Lua with value 1.
 - Phase 03: on `d4e2d8c`, Lua invoked the battery clickable with value 1. Argument 101 read 1.000, and the battery lever rotated. A mouse click still reports value 1.375.
 - Phase 03: on `610416e`, a stationary mouse click still reported value 1.375 and left the battery lever upright. TF-51D starts in clickable-only cursor mode. The F/A-18E cockpit now starts in that mode.
+- Phase 03: on `afd3ad5`, clickable-only cursor mode still left the battery click at value 1.375 and the lever upright. The APU click reported 3.375. Those values match electric device 1 and engine device 3, each plus 0.375.
 - Removed `Liveries/FA-18E/.gitkeep`. DCS tried to open that file as a livery zip.
 - Phase 01: added the F/A-18E flyable skeleton, Saved Games installer, and a disposable placeholder mesh. The flight model is a temporary SFM and is not the production EFM.
 - Phase 00: added the module directory tree, build-tool notes, and DLL ignore rules.

@@ -55,16 +55,16 @@ end
 
 function SetCommand(command, value)
 	local argument = arguments[command]
-	if argument == nil then
-		return
-	end
-	-- Temporary check: read the drawn cockpit argument after the clickable element moves it.
-	local drawn = "missing"
-	if get_cockpit_draw_argument_value ~= nil then
-		drawn = string.format("%.3f", get_cockpit_draw_argument_value(argument))
+	-- Temporary check: print every click, including buttons, and read a switch argument after the clickable element moves it.
+	local drawn = "none"
+	if argument ~= nil then
+		drawn = "missing"
+		if get_cockpit_draw_argument_value ~= nil then
+			drawn = string.format("%.3f", get_cockpit_draw_argument_value(argument))
+		end
 	end
 	print_message_to_user(string.format("FA-18E click command %d value %.3f drawn arg %s", command, value, drawn))
-	if command == Keys.Battery or command == Keys.APU then
+	if argument ~= nil then
 		pending_command = command
 		pending_argument = argument
 		pending_elapsed = 0
