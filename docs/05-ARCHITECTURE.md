@@ -125,7 +125,8 @@ Reserve argument ranges in `docs/ARGUMENT-MAP.md` during Phase 02:
 
 - 0–38: DCS standard gear, flaps, airbrakes, hook, canopy, afterburner as applicable
 - 39–199: flight controls and Super Hornet specific externals
-- 200–499: cockpit switches and indicators
+- 101–110: cockpit switches and handles
+- 200–449: reserved by the DCS external light, damage, and pylon list
 - 500+: lights, damage, and liveries as needed
 
 Do not reuse an argument for two meanings.

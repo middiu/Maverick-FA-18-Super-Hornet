@@ -7,6 +7,7 @@
 assets_src/external/FA-18E-placeholder.blend
 assets_src/external/FA-18E.blend
 assets_src/cockpit/Cockpit_FA-18E-placeholder.blend
+assets_src/cockpit/Cockpit_FA-18E.blend
 __pycache__/
 *.pyc
 local-dcs-path.txt

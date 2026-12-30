@@ -31,6 +31,13 @@ blender --background --python tools/build/export_external.py -- path\to\io_scene
 python tools/build/check_phase02.py
 ```
 
+Regenerate the Phase 03 cockpit with the same Blender and exporter:
+
+```powershell
+blender --background --python tools/build/export_cockpit.py -- path\to\io_scene_edm-271648.zip
+python tools/build/check_phase03.py
+```
+
 The Phase 01 placeholder exporter remains available for comparison:
 
 ```powershell
