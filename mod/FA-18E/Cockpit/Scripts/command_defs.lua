@@ -1,6 +1,7 @@
--- DCS cockpit click commands start at 3000. Commands at 10000 reached the device, and the mouse click value stayed above 1.
+-- DCS cockpit click commands start at 3000. The first usable click command is 3001.
+-- On 196d7b4, command 3000 printed no click line, and command 3001 moved the APU switch.
 start_command = 3000
-local command_counter = start_command - 1
+local command_counter = start_command
 
 local function counter()
 	command_counter = command_counter + 1
